@@ -2,9 +2,16 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Advance Tools WhatsApp</title>
-  <meta name="theme-color" content="#c2185b" />
+  <meta name="description" content="Direct WhatsApp chat, QR code generator, message list organizer, and quick templates." />
+  <meta name="theme-color" content="#c2185b" id="themeColorMeta" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WA Advance" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -393,4 +400,685 @@
       transition: transform 0.2s ease;
     }
 
-    .theme-card:active
+    .theme-card:active {
+      transform: scale(0.96);
+    }
+
+    /* Helper UI */
+    .empty-note {
+      font-size: 13px;
+      color: var(--text-sub);
+      padding: 14px 0;
+      opacity: 0.85;
+    }
+
+    .rule-keyword {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-bottom: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(13, 13, 18, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .offline-pill {
+      display: none;
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.32);
+      color: #ffd54f;
+    }
+
+    .offline-pill.visible {
+      display: inline-block;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-frame" id="appFrame">
+    <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="app-content">
+      <header class="tool-header" id="toolHeader">
+        <button class="back-btn" id="backBtn" type="button" aria-label="ফিরে যান">&#8592;</button>
+        <div class="tool-header-title" id="toolHeaderTitle"></div>
+      </header>
+
+      <!-- Home View -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <h1>Advance Tools <span>WhatsApp</span></h1>
+          <p>ডাইরেক্ট চ্যাট, QR কোড, মেসেজ লিস্ট এবং কুইক টেমপ্লেট এক জায়গায়।</p>
+          <span class="offline-pill" id="offlinePill">অফলাইন মোড সক্রিয়</span>
+        </div>
+
+        <nav class="menu-list" aria-label="টুল মেনু">
+          <button class="menu-item" type="button" data-open="direct" data-title="ডাইরেক্ট চ্যাট">
+            <span class="icon-orb" aria-hidden="true">💬</span>
+            <span class="menu-text">
+              <h3>ডাইরেক্ট চ্যাট</h3>
+              <p>নম্বর সেভ না করেই সরাসরি WhatsApp-এ মেসেজ পাঠান</p>
+            </span>
+            <span class="menu-arrow" aria-hidden="true">&#8250;</span>
+          </button>
+
+          <button class="menu-item" type="button" data-open="qr" data-title="QR কোড জেনারেটর">
+            <span class="icon-orb" aria-hidden="true">📱</span>
+            <span class="menu-text">
+              <h3>QR কোড জেনারেটর</h3>
+              <p>যেকোনো নম্বর ও মেসেজের WhatsApp QR কোড তৈরি করুন</p>
+            </span>
+            <span class="menu-arrow" aria-hidden="true">&#8250;</span>
+          </button>
+
+          <button class="menu-item" type="button" data-open="messages" data-title="মেসেজ লিস্ট">
+            <span class="icon-orb" aria-hidden="true">📝</span>
+            <span class="menu-text">
+              <h3>মেসেজ লিস্ট</h3>
+              <p>প্রয়োজনীয় মেসেজ সেভ করুন এবং এক ক্লিকে পাঠান</p>
+            </span>
+            <span class="menu-arrow" aria-hidden="true">&#8250;</span>
+          </button>
+
+          <button class="menu-item" type="button" data-open="templates" data-title="কুইক টেমপ্লেট">
+            <span class="icon-orb" aria-hidden="true">⚡</span>
+            <span class="menu-text">
+              <h3>কুইক টেমপ্লেট</h3>
+              <p>রেডিমেড মেসেজ টেমপ্লেট কপি বা সরাসরি শেয়ার করুন</p>
+            </span>
+            <span class="menu-arrow" aria-hidden="true">&#8250;</span>
+          </button>
+
+          <button class="menu-item" type="button" data-open="rules" data-title="রিপ্লাই রুলস">
+            <span class="icon-orb" aria-hidden="true">🤖</span>
+            <span class="menu-text">
+              <h3>রিপ্লাই রুলস</h3>
+              <p>কীওয়ার্ড অনুযায়ী দ্রুত উত্তর সংরক্ষণ করে রাখুন</p>
+            </span>
+            <span class="menu-arrow" aria-hidden="true">&#8250;</span>
+          </button>
+
+          <button class="menu-item" type="button" data-open="themes" data-title="থিম ও স্টাইল">
+            <span class="icon-orb" aria-hidden="true">🎨</span>
+            <span class="menu-text">
+              <h3>থিম ও স্টাইল</h3>
+              <p>পছন্দের গ্রেডিয়েন্ট বা কাস্টম ব্যাকগ্রাউন্ড সেট করুন</p>
+            </span>
+            <span class="menu-arrow" aria-hidden="true">&#8250;</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- Direct Chat View -->
+      <section class="view" id="view-direct">
+        <div class="field">
+          <label for="directCode">কান্ট্রি কোড ও মোবাইল নম্বর</label>
+          <div class="row-2">
+            <select id="directCode" aria-label="কান্ট্রি কোড">
+              <option value="880" selected>+880</option>
+              <option value="91">+91</option>
+              <option value="92">+92</option>
+              <option value="966">+966</option>
+              <option value="971">+971</option>
+              <option value="60">+60</option>
+              <option value="44">+44</option>
+              <option value="1">+1</option>
+            </select>
+            <input id="directPhone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="directMsg">মেসেজ (ঐচ্ছিক)</label>
+          <textarea id="directMsg" placeholder="আপনার মেসেজ লিখুন..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="directSendBtn" type="button">WhatsApp-এ খুলুন</button>
+          <button class="btn secondary" id="directCopyBtn" type="button">লিংক কপি</button>
+        </div>
+      </section>
+
+      <!-- QR Generator View -->
+      <section class="view" id="view-qr">
+        <div class="field">
+          <label for="qrCode">কান্ট্রি কোড ও মোবাইল নম্বর</label>
+          <div class="row-2">
+            <select id="qrCode" aria-label="QR কান্ট্রি কোড">
+              <option value="880" selected>+880</option>
+              <option value="91">+91</option>
+              <option value="92">+92</option>
+              <option value="966">+966</option>
+              <option value="971">+971</option>
+              <option value="60">+60</option>
+              <option value="44">+44</option>
+              <option value="1">+1</option>
+            </select>
+            <input id="qrPhone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="qrMsg">প্রি-ফিল্ড মেসেজ (ঐচ্ছিক)</label>
+          <textarea id="qrMsg" placeholder="স্ক্যান করলে এই মেসেজ দেখাবে..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="qrGenBtn" type="button">QR তৈরি করুন</button>
+          <button class="btn secondary" id="qrCopyBtn" type="button">লিংক কপি</button>
+        </div>
+        <div class="qr-wrap" id="qrWrap">
+          <img id="qrImg" alt="WhatsApp QR কোড" />
+          <a class="qr-link" id="qrLink" target="_blank" rel="noopener noreferrer"></a>
+          <p class="empty-note" id="qrStatus"></p>
+        </div>
+      </section>
+
+      <!-- Saved Messages View -->
+      <section class="view" id="view-messages">
+        <div class="field">
+          <label for="newMsgInput">নতুন মেসেজ সেভ করুন</label>
+          <textarea id="newMsgInput" placeholder="বারবার প্রয়োজন হয় এমন মেসেজ লিখুন..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="addMsgBtn" type="button">সেভ করুন</button>
+        </div>
+        <div class="item-list" id="msgList"></div>
+      </section>
+
+      <!-- Quick Templates View -->
+      <section class="view" id="view-templates">
+        <div class="field">
+          <label for="newTplInput">নতুন টেমপ্লেট যোগ করুন</label>
+          <textarea id="newTplInput" placeholder="আপনার কাস্টম টেমপ্লেট লিখুন..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="addTplBtn" type="button">টেমপ্লেট যোগ করুন</button>
+        </div>
+        <div class="item-list" id="tplList"></div>
+      </section>
+
+      <!-- Reply Rules View -->
+      <section class="view" id="view-rules">
+        <div class="field">
+          <label for="ruleKeyInput">কীওয়ার্ড</label>
+          <input id="ruleKeyInput" type="text" placeholder="যেমন: price, location, সময়" />
+        </div>
+        <div class="field">
+          <label for="ruleReplyInput">রিপ্লাই মেসেজ</label>
+          <textarea id="ruleReplyInput" placeholder="এই কীওয়ার্ড এলে কী উত্তর দেবেন..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="addRuleBtn" type="button">রুল সেভ করুন</button>
+        </div>
+        <div class="item-list" id="ruleList"></div>
+      </section>
+
+      <!-- Theme View -->
+      <section class="view" id="view-themes">
+        <div class="field">
+          <label>থিম নির্বাচন করুন</label>
+          <div class="theme-grid" id="themeGrid"></div>
+        </div>
+        <div class="btn-row">
+          <input class="file-input-hidden" id="bgFileInput" type="file" accept="image/*" />
+          <button class="btn secondary" id="uploadBgBtn" type="button">কাস্টম ছবি দিন</button>
+          <button class="btn danger" id="resetThemeBtn" type="button">রিসেট</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEYS = {
+        messages: 'wa_adv_messages',
+        templates: 'wa_adv_templates',
+        rules: 'wa_adv_rules',
+        theme: 'wa_adv_theme',
+        customBg: 'wa_adv_custom_bg'
+      };
+
+      const DEFAULT_TEMPLATES = [
+        'আসসালামু আলাইকুম! আপনার সাথে একটু কথা বলতে চাই।',
+        'হ্যালো, আপনার প্রোডাক্ট/সার্ভিস সম্পর্কে বিস্তারিত জানতে পারি?',
+        'ধন্যবাদ! আমি কিছুক্ষণের মধ্যে আপনাকে আপডেট জানাচ্ছি।',
+        'Hello! I would like to get more details about this.'
+      ];
+
+      const THEMES = [
+        {
+          id: 'pink-default',
+          name: 'নিয়ন পিঙ্ক',
+          gradient: 'linear-gradient(135deg, #ff758c 0%, #c2185b 50%, #4a0e4e 100%)',
+          accent: '#ff4081',
+          themeColor: '#c2185b'
+        },
+        {
+          id: 'neon-green',
+          name: 'ডার্ক নিয়ন গ্রিন',
+          gradient: 'linear-gradient(135deg, #0d0d12 0%, #0b3d2e 55%, #00894b 100%)',
+          accent: '#00e676',
+          themeColor: '#0b3d2e'
+        },
+        {
+          id: 'cyber-mix',
+          name: 'পিঙ্ক + গ্রিন ডার্ক',
+          gradient: 'linear-gradient(135deg, #0d0d12 0%, #5c0f38 50%, #0b5d3b 100%)',
+          accent: '#ff4081',
+          themeColor: '#0d0d12'
+        },
+        {
+          id: 'midnight-violet',
+          name: 'মিডনাইট ভায়োলেট',
+          gradient: 'linear-gradient(135deg, #1b1035 0%, #4c1d95 55%, #be185d 100%)',
+          accent: '#f472b6',
+          themeColor: '#4c1d95'
+        },
+        {
+          id: 'ocean-teal',
+          name: 'ওশান টিল',
+          gradient: 'linear-gradient(135deg, #0f172a 0%, #0f766e 55%, #16a34a 100%)',
+          accent: '#14b8a6',
+          themeColor: '#0f766e'
+        },
+        {
+          id: 'sunset-glow',
+          name: 'সানসেট গ্লো',
+          gradient: 'linear-gradient(135deg, #3b0764 0%, #9d174d 55%, #ea580c 100%)',
+          accent: '#fb7185',
+          themeColor: '#9d174d'
+        }
+      ];
+
+      const appFrame = document.getElementById('appFrame');
+      const themeColorMeta = document.getElementById('themeColorMeta');
+      const toolHeader = document.getElementById('toolHeader');
+      const toolHeaderTitle = document.getElementById('toolHeaderTitle');
+      const backBtn = document.getElementById('backBtn');
+      const toastEl = document.getElementById('toast');
+      const offlinePill = document.getElementById('offlinePill');
+
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function readStore(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function writeStore(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          showToast('স্টোরেজ পূর্ণ হয়ে গেছে');
+        }
+      }
+
+      function updateOnlineStatus() {
+        offlinePill.classList.toggle('visible', !navigator.onLine);
+      }
+
+      window.addEventListener('online', updateOnlineStatus);
+      window.addEventListener('offline', updateOnlineStatus);
+      updateOnlineStatus();
+
+      function buildWaUrl(code, rawPhone, message) {
+        let digits = (rawPhone || '').replace(/\D/g, '');
+        if (!digits) return null;
+        if (digits.startsWith('0')) digits = digits.replace(/^0+/, '');
+        const fullNumber = digits.startsWith(code) && digits.length > 10 ? digits : code + digits;
+        const base = `https://wa.me/${fullNumber}`;
+        const trimmed = (message || '').trim();
+        return trimmed ? `${base}?text=${encodeURIComponent(trimmed)}` : base;
+      }
+
+      function buildWaTextUrl(text) {
+        return `https://wa.me/?text=${encodeURIComponent(text)}`;
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('কপি করা হয়েছে');
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('কপি করা হয়েছে');
+        }
+      }
+
+      function openView(name, title) {
+        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+        const target = document.getElementById(`view-${name}`);
+        if (target) target.classList.add('active');
+        const isHome = name === 'home';
+        toolHeader.classList.toggle('visible', !isHome);
+        toolHeaderTitle.textContent = isHome ? '' : (title || '');
+        appFrame.scrollTop = 0;
+      }
+
+      document.querySelectorAll('[data-open]').forEach((btn) => {
+        btn.addEventListener('click', () => openView(btn.dataset.open, btn.dataset.title));
+      });
+      backBtn.addEventListener('click', () => openView('home'));
+
+      // Direct Chat
+      document.getElementById('directSendBtn').addEventListener('click', () => {
+        const url = buildWaUrl(
+          document.getElementById('directCode').value,
+          document.getElementById('directPhone').value,
+          document.getElementById('directMsg').value
+        );
+        if (!url) return showToast('সঠিক মোবাইল নম্বর দিন');
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('directCopyBtn').addEventListener('click', () => {
+        const url = buildWaUrl(
+          document.getElementById('directCode').value,
+          document.getElementById('directPhone').value,
+          document.getElementById('directMsg').value
+        );
+        if (!url) return showToast('সঠিক মোবাইল নম্বর দিন');
+        copyText(url);
+      });
+
+      // QR Code Generator
+      let latestQrUrl = '';
+      document.getElementById('qrGenBtn').addEventListener('click', () => {
+        const url = buildWaUrl(
+          document.getElementById('qrCode').value,
+          document.getElementById('qrPhone').value,
+          document.getElementById('qrMsg').value
+        );
+        if (!url) return showToast('সঠিক মোবাইল নম্বর দিন');
+        latestQrUrl = url;
+        const wrap = document.getElementById('qrWrap');
+        const img = document.getElementById('qrImg');
+        const link = document.getElementById('qrLink');
+        const status = document.getElementById('qrStatus');
+        wrap.classList.add('visible');
+        link.href = url;
+        link.textContent = url;
+        if (!navigator.onLine) {
+          img.removeAttribute('src');
+          status.textContent = 'অফলাইনে QR ছবি লোড করা যায় না, তবে লিংকটি কপি করে ব্যবহার করতে পারবেন।';
+          return;
+        }
+        status.textContent = '';
+        img.onerror = () => {
+          status.textContent = 'QR ছবি লোড করা যায়নি। ইন্টারনেট সংযোগ চেক করুন।';
+        };
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(url)}`;
+      });
+
+      document.getElementById('qrCopyBtn').addEventListener('click', () => {
+        const url = latestQrUrl || buildWaUrl(
+          document.getElementById('qrCode').value,
+          document.getElementById('qrPhone').value,
+          document.getElementById('qrMsg').value
+        );
+        if (!url) return showToast('আগে নম্বর দিয়ে লিংক তৈরি করুন');
+        copyText(url);
+      });
+
+      // Generic saved text list renderer
+      function renderTextList(containerId, items, onDelete) {
+        const container = document.getElementById(containerId);
+        container.textContent = '';
+        if (!items.length) {
+          const p = document.createElement('p');
+          p.className = 'empty-note';
+          p.textContent = 'এখনো কিছু সংরক্ষণ করা হয়নি।';
+          container.appendChild(p);
+          return;
+        }
+        items.forEach((text, index) => {
+          const card = document.createElement('div');
+          card.className = 'saved-item';
+
+          const body = document.createElement('p');
+          body.className = 'saved-item-text';
+          body.textContent = text;
+
+          const row = document.createElement('div');
+          row.className = 'btn-row';
+
+          const sendBtn = document.createElement('button');
+          sendBtn.className = 'btn btn-sm';
+          sendBtn.type = 'button';
+          sendBtn.textContent = 'পাঠান';
+          sendBtn.addEventListener('click', () => window.open(buildWaTextUrl(text), '_blank', 'noopener,noreferrer'));
+
+          const copyBtn = document.createElement('button');
+          copyBtn.className = 'btn secondary btn-sm';
+          copyBtn.type = 'button';
+          copyBtn.textContent = 'কপি';
+          copyBtn.addEventListener('click', () => copyText(text));
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'btn danger btn-sm';
+          delBtn.type = 'button';
+          delBtn.textContent = 'মুছুন';
+          delBtn.addEventListener('click', () => onDelete(index));
+
+          row.append(sendBtn, copyBtn, delBtn);
+          card.append(body, row);
+          container.appendChild(card);
+        });
+      }
+
+      // Saved Messages
+      let savedMessages = readStore(STORAGE_KEYS.messages, []);
+      function syncMessages() {
+        writeStore(STORAGE_KEYS.messages, savedMessages);
+        renderTextList('msgList', savedMessages, (idx) => {
+          savedMessages.splice(idx, 1);
+          syncMessages();
+          showToast('মুছে ফেলা হয়েছে');
+        });
+      }
+      document.getElementById('addMsgBtn').addEventListener('click', () => {
+        const input = document.getElementById('newMsgInput');
+        const val = input.value.trim();
+        if (!val) return showToast('মেসেজ লিখুন');
+        savedMessages.unshift(val);
+        input.value = '';
+        syncMessages();
+        showToast('মেসেজ সেভ হয়েছে');
+      });
+      syncMessages();
+
+      // Quick Templates
+      let savedTemplates = readStore(STORAGE_KEYS.templates, DEFAULT_TEMPLATES.slice());
+      function syncTemplates() {
+        writeStore(STORAGE_KEYS.templates, savedTemplates);
+        renderTextList('tplList', savedTemplates, (idx) => {
+          savedTemplates.splice(idx, 1);
+          syncTemplates();
+          showToast('টেমপ্লেট মুছে ফেলা হয়েছে');
+        });
+      }
+      document.getElementById('addTplBtn').addEventListener('click', () => {
+        const input = document.getElementById('newTplInput');
+        const val = input.value.trim();
+        if (!val) return showToast('টেমপ্লেট লিখুন');
+        savedTemplates.unshift(val);
+        input.value = '';
+        syncTemplates();
+        showToast('টেমপ্লেট যোগ হয়েছে');
+      });
+      syncTemplates();
+
+      // Reply Rules
+      let savedRules = readStore(STORAGE_KEYS.rules, []);
+      function syncRules() {
+        writeStore(STORAGE_KEYS.rules, savedRules);
+        const container = document.getElementById('ruleList');
+        container.textContent = '';
+        if (!savedRules.length) {
+          const p = document.createElement('p');
+          p.className = 'empty-note';
+          p.textContent = 'এখনো কোনো রিপ্লাই রুল নেই।';
+          container.appendChild(p);
+          return;
+        }
+        savedRules.forEach((rule, idx) => {
+          const card = document.createElement('div');
+          card.className = 'saved-item';
+
+          const badge = document.createElement('span');
+          badge.className = 'rule-keyword';
+          badge.textContent = `কীওয়ার্ড: ${rule.key}`;
+
+          const body = document.createElement('p');
+          body.className = 'saved-item-text';
+          body.textContent = rule.reply;
+
+          const row = document.createElement('div');
+          row.className = 'btn-row';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.className = 'btn secondary btn-sm';
+          copyBtn.type = 'button';
+          copyBtn.textContent = 'উত্তর কপি';
+          copyBtn.addEventListener('click', () => copyText(rule.reply));
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'btn danger btn-sm';
+          delBtn.type = 'button';
+          delBtn.textContent = 'মুছুন';
+          delBtn.addEventListener('click', () => {
+            savedRules.splice(idx, 1);
+            syncRules();
+            showToast('রুল মুছে ফেলা হয়েছে');
+          });
+
+          row.append(copyBtn, delBtn);
+          card.append(badge, body, row);
+          container.appendChild(card);
+        });
+      }
+      document.getElementById('addRuleBtn').addEventListener('click', () => {
+        const keyInput = document.getElementById('ruleKeyInput');
+        const replyInput = document.getElementById('ruleReplyInput');
+        const key = keyInput.value.trim();
+        const reply = replyInput.value.trim();
+        if (!key || !reply) return showToast('কীওয়ার্ড ও উত্তর উভয়ই দিন');
+        savedRules.unshift({ key, reply });
+        keyInput.value = '';
+        replyInput.value = '';
+        syncRules();
+        showToast('রুল সেভ হয়েছে');
+      });
+      syncRules();
+
+      // Themes
+      function applyTheme(themeId) {
+        const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
+        document.documentElement.style.setProperty('--bg-gradient', theme.gradient);
+        document.documentElement.style.setProperty('--accent', theme.accent);
+        themeColorMeta.setAttribute('content', theme.themeColor);
+        const customBg = localStorage.getItem(STORAGE_KEYS.customBg);
+        appFrame.style.backgroundImage = customBg ? `url("${customBg}")` : '';
+        localStorage.setItem(STORAGE_KEYS.theme, theme.id);
+      }
+
+      const themeGrid = document.getElementById('themeGrid');
+      THEMES.forEach((theme) => {
+        const btn = document.createElement('button');
+        btn.className = 'theme-card';
+        btn.type = 'button';
+        btn.textContent = theme.name;
+        btn.style.background = theme.gradient;
+        btn.addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_KEYS.customBg);
+          applyTheme(theme.id);
+          showToast(`${theme.name} চালু হয়েছে`);
+        });
+        themeGrid.appendChild(btn);
+      });
+
+      const bgFileInput = document.getElementById('bgFileInput');
+      document.getElementById('uploadBgBtn').addEventListener('click', () => bgFileInput.click());
+      bgFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 1.5 * 1024 * 1024) {
+          return showToast('ছবি ১.৫ MB-এর কম হতে হবে');
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            localStorage.setItem(STORAGE_KEYS.customBg, reader.result);
+            appFrame.style.backgroundImage = `url("${reader.result}")`;
+            showToast('ব্যাকগ্রাউন্ড আপডেট হয়েছে');
+          } catch {
+            showToast('ছবিটি সেভ করা যায়নি');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('resetThemeBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEYS.customBg);
+        applyTheme(THEMES[0].id);
+        showToast('ডিফল্ট থিম ফিরে এসেছে');
+      });
+
+      applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || THEMES[0].id);
+    })();
+
+    // Register Service Worker for PWA compliance & offline support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .catch((err) => console.warn('Service worker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
