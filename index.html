@@ -1273,6 +1273,135 @@
       display: none;
     }
 
+    /* My Bot Module Styles */
+    .bot-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bot-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--wa-green-soft);
+      color: var(--wa-green);
+      border: 1px solid rgba(22, 163, 74, 0.3);
+    }
+
+    .bot-status-pill.paused {
+      background: rgba(107, 114, 128, 0.14);
+      color: var(--text-sub);
+      border-color: rgba(107, 114, 128, 0.28);
+    }
+
+    .bot-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .bot-app-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      padding: 4px;
+      border-radius: 13px;
+      background: rgba(216, 27, 96, 0.08);
+      border: 1px solid rgba(216, 27, 96, 0.14);
+    }
+
+    body[data-theme-mode="dark"] .bot-app-toggle {
+      background: rgba(0, 0, 0, 0.34);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--pill-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .guide-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px var(--accent-shadow);
+    }
+
+    .guide-step-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .guide-step-desc {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text-sub);
+    }
+
+    .bot-tpl-card {
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--pill-bg);
+      border: 1px solid var(--card-border);
+      margin-bottom: 11px;
+    }
+
+    .bot-tpl-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .bot-tpl-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .bot-tpl-sub {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .bot-sim-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0f766e;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .footer-note {
       margin-top: auto;
       padding-top: 20px;
@@ -1370,6 +1499,20 @@
                 <span class="card-title">Auto Reply</span>
               </span>
               <span class="card-sub">Keyword rules &amp; live tester</span>
+            </span>
+            <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <!-- 3. My Bot -->
+          <button class="menu-card" type="button" data-open="mybot" data-title="My Bot" data-sub="WhatsApp Personal ও Business-এর জন্য স্মার্ট বট ও অটো-রিপ্লাই সেটআপ">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M9 13v2"/><path d="M15 13v2"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title-row">
+                <span class="card-title">My Bot</span>
+              </span>
+              <span class="card-sub">WhatsApp Personal ও Business-এর জন্য স্মার্ট বট ও অটো-রিপ্লাই সেটআপ</span>
             </span>
             <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
@@ -1523,6 +1666,115 @@
             <button class="btn" id="addRuleBtn" type="button">Save Rule</button>
           </div>
           <div class="item-list" id="ruleList"></div>
+        </div>
+      </section>
+
+      <!-- My Bot View -->
+      <section class="view" id="view-mybot">
+        <!-- ক) বট স্ট্যাটাস ও অ্যাপ সিলেক্টর -->
+        <div class="glass-panel">
+          <div class="panel-title"><span>বট স্ট্যাটাস ও অ্যাপ সিলেক্টর</span></div>
+          <div class="bot-status-row">
+            <span class="bot-status-pill" id="botStatusPill">
+              <span class="bot-status-dot" aria-hidden="true"></span>
+              <span id="botStatusText">বট চালু আছে</span>
+            </span>
+            <button class="btn secondary btn-sm" id="botStatusToggleBtn" type="button">বন্ধ করুন</button>
+          </div>
+
+          <div class="bot-app-toggle" role="radiogroup" aria-label="My Bot অ্যাপ সিলেক্টর" id="botAppToggle">
+            <button class="wa-toggle-btn" type="button" role="radio" aria-checked="false" data-bot-app="personal">
+              <span class="wa-dot personal" aria-hidden="true"></span>WhatsApp
+            </button>
+            <button class="wa-toggle-btn" type="button" role="radio" aria-checked="true" data-bot-app="business">
+              <span class="wa-dot business" aria-hidden="true"></span>WA Business
+            </button>
+          </div>
+          <div class="routing-box" id="botAppInfo"></div>
+        </div>
+
+        <!-- খ) অটো-রিপ্লাই সেটআপ গাইড (WA Business) -->
+        <div class="glass-panel">
+          <div class="panel-title"><span>অটো-রিপ্লাই সেটআপ গাইড (WA Business)</span></div>
+          <p class="panel-hint">নিচের ৩টি ধাপ অনুসরণ করলে WA Business-এ স্বয়ংক্রিয় রিপ্লাই চালু হবে।</p>
+          <div class="guide-steps">
+            <div class="guide-step">
+              <span class="guide-num" aria-hidden="true">১</span>
+              <div>
+                <div class="guide-step-title">Greeting Message চালু করুন</div>
+                <div class="guide-step-desc">WA Business → ⋮ Menu → Business tools → Greeting message চালু করে নিচের Greeting টেমপ্লেট পেস্ট ও Save করুন।</div>
+              </div>
+            </div>
+            <div class="guide-step">
+              <span class="guide-num" aria-hidden="true">২</span>
+              <div>
+                <div class="guide-step-title">Away Message সেট করুন</div>
+                <div class="guide-step-desc">Business tools → Away message → চালু করুন → Schedule থেকে Outside business hours বা Custom সময় দিয়ে নিচের Away টেমপ্লেট Save করুন।</div>
+              </div>
+            </div>
+            <div class="guide-step">
+              <span class="guide-num" aria-hidden="true">৩</span>
+              <div>
+                <div class="guide-step-title">Quick Replies (/price, /delivery, /order)</div>
+                <div class="guide-step-desc">Business tools → Quick replies → (+) চাপুন → Shortcut হিসেবে /price, /delivery বা /order লিখে রিপ্লাই মেসেজ Save করুন।</div>
+              </div>
+            </div>
+          </div>
+          <p class="panel-hint" style="margin-top:10px; margin-bottom:0;">টিপস: WhatsApp Personal-এ বিল্ট-ইন অটো-রিপ্লাই নেই, তাই নিচের স্মার্ট টেমপ্লেট ও কীওয়ার্ড টেস্টার দিয়ে ১-ক্লিকে কপি বা সেন্ড করতে পারবেন।</p>
+        </div>
+
+        <!-- গ) স্মার্ট রিপ্লাই বট টেমপ্লেট (এডিট, সেভ, কপি ও সেন্ড) -->
+        <div class="glass-panel">
+          <div class="panel-title"><span>স্মার্ট রিপ্লাই বট টেমপ্লেট</span></div>
+          <p class="panel-hint">প্রতিটি টেমপ্লেট এডিট করে Save করলে localStorage-এ সেভ থাকবে এবং ১-ক্লিকে কপি বা WhatsApp-এ পাঠানো যাবে।</p>
+          <div id="botTemplatesList"></div>
+        </div>
+
+        <!-- ঘ) কীওয়ার্ড টেস্টার (Bot Simulator) -->
+        <div class="glass-panel">
+          <div class="panel-title"><span>কীওয়ার্ড টেস্টার (Bot Simulator)</span></div>
+          <p class="panel-hint">যেকোনো শব্দ লিখে টেস্ট করুন—আপনার সেভ করা রিপ্লাই রুলস ও বট টেমপ্লেট থেকে সাথে সাথে বট-স্টাইলে উত্তর প্রিভিউ দেখাবে।</p>
+          <div class="field">
+            <label for="botSimInput">কাস্টমারের মেসেজ লিখুন</label>
+            <input id="botSimInput" type="text" placeholder="যেমন: দাম, price, অর্ডার, hello, location..." />
+            <div class="chip-row" id="botSimChips">
+              <button class="chip" type="button" data-sim-word="দাম">দাম</button>
+              <button class="chip" type="button" data-sim-word="price">price</button>
+              <button class="chip" type="button" data-sim-word="অর্ডার">অর্ডার</button>
+              <button class="chip" type="button" data-sim-word="hello">hello</button>
+              <button class="chip" type="button" data-sim-word="away">away</button>
+              <button class="chip" type="button" data-sim-word="location">location</button>
+            </div>
+          </div>
+
+          <div class="wa-preview-screen">
+            <div class="wa-preview-header">
+              <div class="wa-avatar">🤖</div>
+              <div>
+                <div class="wa-preview-name">My Bot Simulator</div>
+                <div class="wa-preview-status" id="botSimHeaderStatus">active • live rule matcher</div>
+              </div>
+            </div>
+            <div class="wa-preview-body" id="botSimBody">
+              <div class="wa-bubble in">
+                <span id="botSimUserMsg">দাম কত?</span>
+                <div class="wa-bubble-meta"><span>Customer</span></div>
+              </div>
+              <div class="wa-bubble out">
+                <span class="bot-sim-label" id="botSimMatchTag">🤖 My Bot • Auto Reply</span>
+                <span id="botSimReplyMsg"></span>
+                <div class="wa-bubble-meta">
+                  <span id="botSimTime">12:00 PM</span>
+                  <span class="wa-ticks">✓✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn green btn-sm" id="botSimSendBtn" type="button">WhatsApp-এ পাঠান</button>
+            <button class="btn secondary btn-sm" id="botSimCopyBtn" type="button">Copy উত্তর</button>
+          </div>
         </div>
       </section>
 
@@ -1746,7 +1998,10 @@
         templates: 'wa_adv_templates',
         theme: 'wa_adv_theme',
         customBg: 'wa_adv_custom_bg',
-        waMode: 'wa_adv_target_mode'
+        waMode: 'wa_adv_target_mode',
+        botEnabled: 'wa_adv_bot_enabled',
+        botApp: 'wa_adv_bot_app',
+        botTemplates: 'wa_adv_bot_templates'
       };
 
       const PACKAGES = {
@@ -1768,6 +2023,33 @@
       const DEFAULT_RULES = [
         { key: 'price', match: 'contains', reply: 'ধন্যবাদ! আমাদের প্রোডাক্টের দাম ও অফার সম্পর্কে বিস্তারিত পাঠিয়ে দিচ্ছি।' },
         { key: 'location', match: 'contains', reply: 'আমাদের ঠিকানা: ঢাকা, বাংলাদেশ। ডেলিভারি সারা দেশে!' }
+      ];
+
+      const DEFAULT_BOT_TEMPLATES = {
+        greeting: 'আসসালামু আলাইকুম! আমাদের সাথে যোগাযোগ করার জন্য ধন্যবাদ। কীভাবে আপনাকে সাহায্য করতে পারি?',
+        away: 'ধন্যবাদ আপনার মেসেজের জন্য। আমরা এখন অফলাইনে আছি, দ্রুত ফিরে এসে আপনার সাথে যোগাযোগ করব।',
+        priceOrder: 'দাম ও অর্ডার কনফার্ম করতে আপনার পছন্দের প্রোডাক্টের নাম, ঠিকানা ও মোবাইল নম্বর পাঠিয়ে দিন। ধন্যবাদ!'
+      };
+
+      const BOT_TEMPLATE_META = [
+        {
+          id: 'greeting',
+          title: 'Greeting Message',
+          shortcut: '/greeting',
+          sub: 'নতুন কাস্টমারের জন্য'
+        },
+        {
+          id: 'away',
+          title: 'Away Message',
+          shortcut: '/away',
+          sub: 'অফলাইনে থাকার সময়ের জন্য'
+        },
+        {
+          id: 'priceOrder',
+          title: 'Price & Order Reply',
+          shortcut: '/price',
+          sub: 'দাম ও অর্ডার কনফার্মেশনের জন্য'
+        }
       ];
 
       const THEMES = [
@@ -2283,6 +2565,7 @@
           });
         }
         runLiveTester();
+        if (typeof runBotSimulator === 'function') runBotSimulator();
         updateBackupStats();
       }
 
@@ -2305,6 +2588,237 @@
         replyInput.value = '';
         syncRules();
         showToast('Auto Reply রুল সেভ হয়েছে');
+      });
+
+      // My Bot Module (Status, App Selector, Smart Templates, Bot Simulator)
+      function getBotEnabled() {
+        const raw = localStorage.getItem(STORAGE_KEYS.botEnabled);
+        return raw === null ? true : raw === 'true';
+      }
+
+      function getBotApp() {
+        const saved = localStorage.getItem(STORAGE_KEYS.botApp);
+        if (saved === 'personal' || saved === 'business') return saved;
+        return getWaMode() === 'personal' ? 'personal' : 'business';
+      }
+
+      function normalizeBotTemplates(obj) {
+        const base = { ...DEFAULT_BOT_TEMPLATES };
+        if (obj && typeof obj === 'object') {
+          BOT_TEMPLATE_META.forEach(({ id }) => {
+            if (typeof obj[id] === 'string' && obj[id].trim()) {
+              base[id] = obj[id];
+            }
+          });
+        }
+        return base;
+      }
+
+      let botTemplates = normalizeBotTemplates(readStore(STORAGE_KEYS.botTemplates, DEFAULT_BOT_TEMPLATES));
+      let botSimReplyText = '';
+
+      function getBotTargetPkg() {
+        return getBotApp() === 'personal' ? PACKAGES.personal : PACKAGES.business;
+      }
+
+      function syncBotStatusUI() {
+        const enabled = getBotEnabled();
+        const app = getBotApp();
+        const pill = document.getElementById('botStatusPill');
+        const text = document.getElementById('botStatusText');
+        const toggleBtn = document.getElementById('botStatusToggleBtn');
+        const info = document.getElementById('botAppInfo');
+        const simStatus = document.getElementById('botSimHeaderStatus');
+
+        pill.classList.toggle('paused', !enabled);
+        text.textContent = enabled ? 'বট চালু আছে' : 'বট বন্ধ আছে';
+        toggleBtn.textContent = enabled ? 'বন্ধ করুন' : 'চালু করুন';
+        simStatus.textContent = enabled
+          ? `active • ${app === 'business' ? 'WA Business' : 'WhatsApp'}`
+          : 'paused • preview mode';
+
+        document.querySelectorAll('[data-bot-app]').forEach((btn) => {
+          btn.setAttribute('aria-checked', String(btn.dataset.botApp === app));
+        });
+
+        info.textContent = '';
+        const strong = document.createElement('strong');
+        strong.textContent = 'My Bot টার্গেট: ';
+        info.append(
+          strong,
+          document.createTextNode(
+            app === 'business'
+              ? 'WA Business (com.whatsapp.w4b) • বিল্ট-ইন Greeting/Away/Quick Replies সাপোর্টেড'
+              : 'WhatsApp Personal (com.whatsapp) • স্মার্ট টেমপ্লেট ও কপি/সেন্ড মোড'
+          )
+        );
+      }
+
+      function setBotEnabled(val) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.botEnabled, String(Boolean(val)));
+        } catch {}
+        syncBotStatusUI();
+        runBotSimulator();
+        showToast(val ? 'My Bot চালু হয়েছে' : 'My Bot বন্ধ করা হয়েছে');
+      }
+
+      function setBotApp(app, notify = true) {
+        const valid = app === 'personal' ? 'personal' : 'business';
+        try {
+          localStorage.setItem(STORAGE_KEYS.botApp, valid);
+        } catch {}
+        syncBotStatusUI();
+        updateBackupStats();
+        if (notify) {
+          showToast(valid === 'business' ? 'Bot অ্যাপ: WA Business' : 'Bot অ্যাপ: WhatsApp Personal');
+        }
+      }
+
+      document.getElementById('botStatusToggleBtn').addEventListener('click', () => {
+        setBotEnabled(!getBotEnabled());
+      });
+
+      const botAppButtons = Array.from(document.querySelectorAll('[data-bot-app]'));
+      botAppButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => setBotApp(btn.dataset.botApp, true));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          const nextIdx = (idx + 1) % botAppButtons.length;
+          botAppButtons[nextIdx].focus();
+          setBotApp(botAppButtons[nextIdx].dataset.botApp, true);
+        });
+      });
+
+      function renderBotTemplates() {
+        writeStore(STORAGE_KEYS.botTemplates, botTemplates);
+        const container = document.getElementById('botTemplatesList');
+        container.textContent = '';
+
+        BOT_TEMPLATE_META.forEach((meta) => {
+          const card = document.createElement('div');
+          card.className = 'bot-tpl-card';
+
+          const head = document.createElement('div');
+          head.className = 'saved-item-head';
+          const title = document.createElement('div');
+          title.className = 'bot-tpl-title';
+          title.textContent = meta.title;
+          const badge = document.createElement('span');
+          badge.className = 'tag-pill';
+          badge.textContent = meta.shortcut;
+          head.append(title, badge);
+
+          const sub = document.createElement('div');
+          sub.className = 'bot-tpl-sub';
+          sub.textContent = meta.sub;
+
+          const ta = document.createElement('textarea');
+          ta.value = botTemplates[meta.id] || DEFAULT_BOT_TEMPLATES[meta.id];
+          ta.setAttribute('aria-label', `${meta.title} টেমপ্লেট`);
+
+          const row = document.createElement('div');
+          row.className = 'btn-row';
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = 'btn btn-sm';
+          saveBtn.textContent = 'Save';
+          saveBtn.addEventListener('click', () => {
+            const val = ta.value.trim();
+            if (!val) return showToast('টেমপ্লেট খালি রাখা যাবে না');
+            botTemplates[meta.id] = val;
+            writeStore(STORAGE_KEYS.botTemplates, botTemplates);
+            runBotSimulator();
+            showToast(`${meta.title} সেভ হয়েছে`);
+          });
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn secondary btn-sm';
+          copyBtn.textContent = 'Copy';
+          copyBtn.addEventListener('click', () => copyText(ta.value.trim() || botTemplates[meta.id]));
+
+          const sendBtn = document.createElement('button');
+          sendBtn.type = 'button';
+          sendBtn.className = 'btn green btn-sm';
+          sendBtn.textContent = 'WhatsApp-এ পাঠান';
+          sendBtn.addEventListener('click', () => {
+            const text = ta.value.trim() || botTemplates[meta.id];
+            if (!text) return showToast('টেমপ্লেট লিখুন');
+            launchWhatsApp({ text }, getBotTargetPkg());
+          });
+
+          row.append(saveBtn, copyBtn, sendBtn);
+          card.append(head, sub, ta, row);
+          container.appendChild(card);
+        });
+      }
+
+      function runBotSimulator() {
+        const rawInput = (document.getElementById('botSimInput').value || '').trim();
+        const sampleInput = rawInput || 'দাম কত?';
+        const q = sampleInput.toLowerCase();
+
+        document.getElementById('botSimUserMsg').textContent = sampleInput;
+        document.getElementById('botSimTime').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        const tagEl = document.getElementById('botSimMatchTag');
+        const replyEl = document.getElementById('botSimReplyMsg');
+
+        // 1) Check saved Auto Reply rules first
+        const ruleHit = rules.find((r) => {
+          const k = r.key.trim().toLowerCase();
+          if (!k) return false;
+          return r.match === 'exact' ? q === k : q.includes(k);
+        });
+
+        let reply = '';
+        let label = '';
+
+        if (ruleHit) {
+          reply = ruleHit.reply;
+          label = `🤖 My Bot • Rule "${ruleHit.key}"`;
+        } else if (/দাম|price|rate|কত|অর্ডার|order|delivery|ডেলিভারি/.test(q)) {
+          reply = botTemplates.priceOrder;
+          label = '🤖 My Bot • Price & Order Template';
+        } else if (/away|offline|বন্ধ|রাতে|busy|পরে/.test(q)) {
+          reply = botTemplates.away;
+          label = '🤖 My Bot • Away Template';
+        } else if (/^(hi|hello|hey|assalamu|salam|সালাম|হ্যালো|হাই)|hello|assalamu|সালাম|হ্যালো/.test(q)) {
+          reply = botTemplates.greeting;
+          label = '🤖 My Bot • Greeting Template';
+        } else {
+          reply = botTemplates.greeting;
+          label = '🤖 My Bot • Default Greeting';
+        }
+
+        if (!getBotEnabled()) {
+          label = `${label} (Paused Preview)`;
+        }
+
+        botSimReplyText = reply;
+        tagEl.textContent = label;
+        replyEl.textContent = reply;
+      }
+
+      document.getElementById('botSimInput').addEventListener('input', runBotSimulator);
+      document.querySelectorAll('[data-sim-word]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.getElementById('botSimInput').value = chip.dataset.simWord;
+          runBotSimulator();
+        });
+      });
+
+      document.getElementById('botSimSendBtn').addEventListener('click', () => {
+        if (!botSimReplyText) return showToast('আগে কোনো কীওয়ার্ড লিখুন');
+        launchWhatsApp({ text: botSimReplyText }, getBotTargetPkg());
+      });
+
+      document.getElementById('botSimCopyBtn').addEventListener('click', () => {
+        if (!botSimReplyText) return showToast('কপি করার মতো উত্তর নেই');
+        copyText(botSimReplyText);
       });
 
       // 3. Message Vault (backward-compatible with string arrays)
@@ -2583,7 +3097,12 @@
           theme: localStorage.getItem(STORAGE_KEYS.theme) || THEMES[0].id,
           rules,
           vault: vaultNotes,
-          mentions: mentionItems
+          mentions: mentionItems,
+          botConfig: {
+            enabled: getBotEnabled(),
+            app: getBotApp(),
+            templates: botTemplates
+          }
         }, null, 2);
       }
 
@@ -2598,6 +3117,19 @@
           setWaMode(data.waMode, false);
         }
         if (typeof data.theme === 'string') applyTheme(data.theme);
+        if (data.botConfig && typeof data.botConfig === 'object') {
+          if (typeof data.botConfig.enabled === 'boolean') {
+            try { localStorage.setItem(STORAGE_KEYS.botEnabled, String(data.botConfig.enabled)); } catch {}
+          }
+          if (data.botConfig.app === 'personal' || data.botConfig.app === 'business') {
+            try { localStorage.setItem(STORAGE_KEYS.botApp, data.botConfig.app); } catch {}
+          }
+          if (data.botConfig.templates && typeof data.botConfig.templates === 'object') {
+            botTemplates = normalizeBotTemplates(data.botConfig.templates);
+          }
+          syncBotStatusUI();
+          renderBotTemplates();
+        }
         syncRules();
         syncVault();
         syncMentions();
@@ -2724,6 +3256,9 @@
       syncMentions();
       updateDraftPreview();
       setWaMode(getWaMode(), false);
+      syncBotStatusUI();
+      renderBotTemplates();
+      runBotSimulator();
 
       // Service Worker auto-update registration (Network-First + instant activation)
       if ('serviceWorker' in navigator) {
