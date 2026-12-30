@@ -3,45 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>WA Advance — Dual WhatsApp Tools</title>
-  <meta name="description" content="Full-featured WhatsApp tools with Dual WhatsApp / WA Business routing, bulk queue, QR code generator, message list, quick templates, and reply rules." />
-  <meta name="theme-color" content="#070b0f" id="themeColorMeta" />
+  <title>Advance Tools WhatsApp</title>
+  <meta name="description" content="Advance Tools WhatsApp: Direct Chat & QR, Auto Reply, Message Vault, Auto Mention, WA Web & Draft Preview, Backup & Restore with Dual WhatsApp routing." />
+  <meta name="theme-color" content="#ffeef4" id="themeColorMeta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="WA Advance" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg-base: #070b0f;
-      --bg-gradient:
-        radial-gradient(circle at 12% 8%, rgba(0, 230, 118, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(255, 64, 129, 0.14) 0%, transparent 38%),
-        radial-gradient(circle at 75% 88%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
-        linear-gradient(160deg, #05080b 0%, #091813 48%, #070c14 100%);
-      --accent: #00e676;
-      --accent-strong: #00c853;
-      --accent-soft: rgba(0, 230, 118, 0.16);
-      --accent-glow: rgba(0, 230, 118, 0.35);
-      --accent-text: #041b0f;
-      --business: #14b8a6;
-      --business-soft: rgba(20, 184, 166, 0.18);
-      --pink: #ff4081;
-      --pink-soft: rgba(255, 64, 129, 0.16);
-      --text-main: #f3f7f5;
-      --text-sub: rgba(226, 238, 232, 0.72);
-      --text-muted: rgba(226, 238, 232, 0.5);
-      --glass-bg: rgba(255, 255, 255, 0.06);
-      --glass-bg-hover: rgba(255, 255, 255, 0.095);
-      --glass-strong: rgba(12, 20, 18, 0.74);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --input-bg: rgba(4, 10, 8, 0.45);
-      --divider: rgba(255, 255, 255, 0.1);
+      --bg-base: #ffeef4;
+      --bg-gradient: linear-gradient(155deg, #ffeef4 0%, #ffdde9 35%, #ffe9d6 70%, #ffd9ea 100%);
+      --blob-magenta: rgba(233, 30, 99, 0.30);
+      --blob-pink: rgba(255, 112, 166, 0.36);
+      --blob-yellow: rgba(255, 202, 40, 0.42);
+      --blob-peach: rgba(255, 167, 130, 0.34);
+
+      --text-main: #1b111c;
+      --text-sub: #695462;
+      --text-muted: #8b7483;
+
+      --accent: #d81b60;
+      --accent-bright: #ff2d78;
+      --accent-dark: #ad1457;
+      --accent-grad: linear-gradient(135deg, #ff4081 0%, #d81b60 55%, #ad1457 100%);
+      --accent-soft: rgba(216, 27, 96, 0.11);
+      --accent-border: rgba(216, 27, 96, 0.28);
+      --accent-shadow: rgba(216, 27, 96, 0.28);
+
+      --wa-green: #16a34a;
+      --wa-green-soft: rgba(22, 163, 74, 0.12);
+      --wa-teal: #0d9488;
+      --wa-teal-soft: rgba(13, 148, 136, 0.13);
+
+      --card-bg: rgba(255, 255, 255, 0.64);
+      --card-bg-hover: rgba(255, 255, 255, 0.84);
+      --card-border: rgba(255, 255, 255, 0.88);
+      --card-shadow: 0 12px 30px rgba(194, 24, 91, 0.10), 0 2px 6px rgba(24, 12, 24, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+
+      --bar-bg: rgba(255, 246, 250, 0.72);
+      --input-bg: rgba(255, 255, 255, 0.78);
+      --input-border: rgba(216, 27, 96, 0.18);
+      --pill-bg: rgba(255, 255, 255, 0.65);
+
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
+    }
+
+    body[data-theme-mode="dark"] {
+      --bg-base: #0f0a14;
+      --bg-gradient: linear-gradient(155deg, #0d0914 0%, #1d0e22 45%, #0c1f1a 100%);
+      --blob-magenta: rgba(255, 45, 120, 0.24);
+      --blob-pink: rgba(244, 114, 182, 0.16);
+      --blob-yellow: rgba(255, 202, 40, 0.14);
+      --blob-peach: rgba(0, 230, 118, 0.16);
+      --text-main: #f8f2f6;
+      --text-sub: rgba(242, 224, 235, 0.74);
+      --text-muted: rgba(242, 224, 235, 0.52);
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-bg-hover: rgba(255, 255, 255, 0.13);
+      --card-border: rgba(255, 255, 255, 0.15);
+      --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --bar-bg: rgba(20, 13, 24, 0.78);
+      --input-bg: rgba(12, 8, 16, 0.6);
+      --input-border: rgba(255, 255, 255, 0.18);
+      --pill-bg: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -59,6 +89,7 @@
 
     body {
       min-height: 100svh;
+      position: relative;
       background-color: var(--bg-base);
       background-image: var(--bg-gradient);
       background-size: cover;
@@ -68,148 +99,215 @@
       overflow-x: hidden;
     }
 
-    .bg-overlay {
+    /* Abstract Geometric Decorative Blobs (Top & Bottom) */
+    .decor-blobs {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, rgba(5, 8, 11, 0.35) 0%, rgba(5, 8, 11, 0.62) 100%);
+      overflow: hidden;
       pointer-events: none;
       z-index: 0;
     }
 
+    .blob {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .blob-top-right {
+      top: -90px;
+      right: -85px;
+      width: 280px;
+      height: 280px;
+      border-radius: 58% 42% 65% 35% / 44% 58% 42% 56%;
+      background: linear-gradient(140deg, var(--blob-magenta), var(--blob-pink));
+      transform: rotate(-18deg);
+    }
+
+    .blob-top-yellow {
+      top: -28px;
+      right: 95px;
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: var(--blob-yellow);
+    }
+
+    .blob-top-left {
+      top: 90px;
+      left: -68px;
+      width: 170px;
+      height: 170px;
+      border-radius: 40% 60% 55% 45% / 55% 42% 58% 45%;
+      background: var(--blob-peach);
+      transform: rotate(22deg);
+    }
+
+    .blob-bottom-left {
+      bottom: -95px;
+      left: -75px;
+      width: 290px;
+      height: 250px;
+      border-radius: 62% 38% 46% 54% / 58% 40% 60% 42%;
+      background: linear-gradient(45deg, var(--blob-magenta), var(--blob-pink));
+      transform: rotate(12deg);
+    }
+
+    .blob-bottom-yellow {
+      bottom: -45px;
+      right: -45px;
+      width: 210px;
+      height: 210px;
+      border-radius: 48% 52% 64% 36% / 44% 62% 38% 56%;
+      background: linear-gradient(135deg, var(--blob-yellow), var(--blob-peach));
+      transform: rotate(-24deg);
+    }
+
+    .blob-ring {
+      top: 230px;
+      right: -34px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 14px solid rgba(216, 27, 96, 0.14);
+    }
+
+    .blob-dot {
+      bottom: 185px;
+      right: 26px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 193, 7, 0.55);
+    }
+
+    /* App Shell */
     .app-shell {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 920px;
+      max-width: 560px;
       min-height: 100svh;
       margin: 0 auto;
-      padding: 0 14px calc(36px + env(safe-area-inset-bottom));
+      padding: 0 16px calc(38px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
     }
 
-    @media (min-width: 640px) {
-      .app-shell {
-        padding: 0 24px 48px;
-      }
-    }
-
-    /* Sticky Top Header + Global Dual WhatsApp Toggle */
+    /* Sticky Compact Dual WhatsApp Toggle Bar */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 15;
-      margin: 0 -14px 18px;
-      padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
-      background: var(--glass-strong);
+      margin: 0 -16px 8px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      background: var(--bar-bg);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid var(--glass-border);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      border-bottom: 1px solid var(--card-border);
+      box-shadow: 0 8px 24px rgba(194, 24, 91, 0.08);
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 600px) {
       .top-bar {
-        margin: 14px 0 22px;
-        padding: 14px 18px;
-        border-radius: 22px;
-        border: 1px solid var(--glass-border);
+        margin: 14px 0 10px;
+        padding: 11px 14px;
+        border-radius: 20px;
+        border: 1px solid var(--card-border);
       }
     }
 
-    .brand-row {
+    .top-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .brand-left {
+    .mini-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
     }
 
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 230, 118, 0.35);
-      box-shadow: 0 4px 14px rgba(0, 230, 118, 0.18);
+    .mini-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      line-height: 1.15;
+    .mini-brand span {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .brand-title span {
-      color: var(--accent);
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-sub);
-    }
-
-    .status-badges {
+    .top-actions {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .env-badge {
-      font-size: 10.5px;
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--accent-border);
+      background: var(--pill-bg);
+      color: var(--accent);
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      color: var(--text-sub);
-      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.18s ease, transform 0.14s ease;
     }
 
-    .env-badge.android {
-      color: var(--accent);
-      border-color: rgba(0, 230, 118, 0.32);
-      background: var(--accent-soft);
+    .pill-btn:active {
+      transform: scale(0.95);
     }
 
     .offline-pill {
       display: none;
       font-size: 10.5px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
-      background: rgba(255, 193, 7, 0.16);
-      border: 1px solid rgba(255, 193, 7, 0.35);
+      background: rgba(245, 158, 11, 0.2);
+      color: #b45309;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    body[data-theme-mode="dark"] .offline-pill {
       color: #ffd54f;
-      white-space: nowrap;
     }
 
     .offline-pill.visible {
       display: inline-flex;
-      align-items: center;
     }
 
     /* Segmented Dual WhatsApp Toggle */
     .wa-toggle {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+      gap: 4px;
       padding: 4px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid var(--glass-border);
+      border-radius: 13px;
+      background: rgba(216, 27, 96, 0.08);
+      border: 1px solid rgba(216, 27, 96, 0.14);
+    }
+
+    body[data-theme-mode="dark"] .wa-toggle {
+      background: rgba(0, 0, 0, 0.34);
+      border-color: rgba(255, 255, 255, 0.12);
     }
 
     .wa-toggle-btn {
@@ -217,17 +315,17 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-sub);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 9px 6px;
-      border-radius: 10px;
+      padding: 7px 4px;
+      border-radius: 9px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      gap: 4px;
       white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
     }
 
     .wa-toggle-btn:active {
@@ -240,41 +338,35 @@
     }
 
     .wa-toggle-btn[aria-checked="true"] {
-      background: linear-gradient(135deg, rgba(0, 230, 118, 0.24), rgba(0, 200, 83, 0.12));
-      color: #eafff2;
-      border-color: rgba(0, 230, 118, 0.55);
-      box-shadow: 0 0 18px rgba(0, 230, 118, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: #ffffff;
+      color: var(--accent);
+      border-color: rgba(216, 27, 96, 0.22);
+      box-shadow: 0 4px 12px rgba(216, 27, 96, 0.16);
     }
 
-    .wa-toggle-btn[data-wa-mode="business"][aria-checked="true"] {
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.28), rgba(0, 230, 118, 0.12));
-      border-color: rgba(45, 212, 191, 0.6);
-      box-shadow: 0 0 18px rgba(20, 184, 166, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    body[data-theme-mode="dark"] .wa-toggle-btn[aria-checked="true"] {
+      background: var(--accent-grad);
+      color: #ffffff;
+      border-color: transparent;
     }
 
-    .wa-toggle-btn[data-wa-mode="ask"][aria-checked="true"] {
-      background: linear-gradient(135deg, rgba(255, 64, 129, 0.26), rgba(0, 230, 118, 0.14));
-      border-color: rgba(255, 112, 162, 0.55);
-      box-shadow: 0 0 18px rgba(255, 64, 129, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
+    .wa-dot {
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .dot.personal { background: #00e676; }
-    .dot.business { background: #2dd4bf; }
-    .dot.ask { background: #ff4081; }
+    .wa-dot.personal { background: #16a34a; }
+    .wa-dot.business { background: #0d9488; }
+    .wa-dot.ask { background: #e91e63; }
 
     /* Sub-page Header */
     .tool-header {
       display: none;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
+      margin: 10px 0 14px;
     }
 
     .tool-header.visible {
@@ -285,26 +377,22 @@
       width: 40px;
       height: 40px;
       border-radius: 13px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: var(--text-main);
-      font-size: 19px;
+      box-shadow: var(--card-shadow);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .back-btn:hover {
-      border-color: rgba(0, 230, 118, 0.45);
+      transition: transform 0.14s ease, background 0.18s ease;
     }
 
     .back-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
     .tool-header-meta {
@@ -312,22 +400,22 @@
     }
 
     .tool-header-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
+      color: var(--text-main);
       letter-spacing: -0.3px;
     }
 
     .tool-header-sub {
       font-size: 12px;
       color: var(--text-sub);
-      margin-top: 1px;
     }
 
     /* Views */
     .view {
       display: none;
       width: 100%;
-      animation: fadeUp 0.24s ease;
+      animation: fadeUp 0.22s ease;
     }
 
     .view.active {
@@ -339,209 +427,189 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Banner */
-    .hero-card {
-      padding: 20px 18px;
-      border-radius: var(--radius-lg);
-      background:
-        linear-gradient(135deg, rgba(0, 230, 118, 0.12) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 64, 129, 0.08) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(0, 230, 118, 0.22);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      margin-bottom: 16px;
+    /* Home Header Section */
+    .home-hero {
+      padding: 18px 4px 20px;
+      text-align: left;
+    }
+
+    .home-hero h1 {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -1px;
+      color: var(--text-main);
+    }
+
+    .home-hero h1 .brand-pink {
+      display: block;
+      background: linear-gradient(120deg, #d81b60 0%, #ff2d78 60%, #ec407a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-top: 2px;
+    }
+
+    .home-hero-sub {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      letter-spacing: 0.1px;
+    }
+
+    @media (min-width: 480px) {
+      .home-hero h1 {
+        font-size: 40px;
+      }
+    }
+
+    /* Home Frosted Glass Card List */
+    .menu-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .hero-card {
-        padding: 24px 24px;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .hero-card h1 {
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.22;
-      letter-spacing: -0.4px;
-    }
-
-    @media (min-width: 640px) {
-      .hero-card h1 {
-        font-size: 28px;
-      }
-    }
-
-    .hero-card h1 span {
-      color: var(--accent);
-    }
-
-    .hero-card p {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text-sub);
-      margin-top: 6px;
-      max-width: 540px;
-    }
-
-    .hero-route-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 13px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid var(--glass-border);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-main);
-      align-self: flex-start;
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 640px) {
-      .hero-route-chip {
-        align-self: center;
-      }
-    }
-
-    /* 6-Module Glass Card Grid */
-    .module-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
-    @media (min-width: 700px) {
-      .module-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-      }
-    }
-
-    .module-card {
-      position: relative;
-      text-align: left;
-      padding: 16px 15px 15px;
-      border-radius: var(--radius-lg);
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      cursor: pointer;
+    .menu-card {
+      width: 100%;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 148px;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 15px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .module-card:hover {
-      background: var(--glass-bg-hover);
-      border-color: rgba(0, 230, 118, 0.45);
+    .menu-card:hover {
+      background: var(--card-bg-hover);
+      border-color: rgba(216, 27, 96, 0.3);
       transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.36), 0 0 22px rgba(0, 230, 118, 0.12);
+      box-shadow: 0 16px 34px rgba(194, 24, 91, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
-    .module-card:active {
-      transform: scale(0.975);
+    .menu-card:active {
+      transform: scale(0.98);
     }
 
-    .module-card:focus-visible {
+    .menu-card:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
-    .module-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .icon-orb {
-      width: 46px;
-      height: 46px;
+    .card-icon {
+      width: 50px;
+      height: 50px;
       border-radius: 15px;
-      background: linear-gradient(135deg, rgba(0, 230, 118, 0.22), rgba(255, 255, 255, 0.06));
-      border: 1px solid rgba(0, 230, 118, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      background: var(--accent-grad);
+      box-shadow: 0 8px 18px var(--accent-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      color: #ffffff;
       flex-shrink: 0;
     }
 
-    .module-card[data-accent="pink"] .icon-orb {
-      background: linear-gradient(135deg, rgba(255, 64, 129, 0.24), rgba(255, 255, 255, 0.06));
-      border-color: rgba(255, 64, 129, 0.34);
+    .card-icon svg {
+      width: 24px;
+      height: 24px;
     }
 
-    .module-card[data-accent="teal"] .icon-orb {
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.26), rgba(0, 230, 118, 0.08));
-      border-color: rgba(45, 212, 191, 0.34);
+    .card-body {
+      flex: 1;
+      min-width: 0;
     }
 
-    .module-arrow {
-      font-size: 18px;
-      color: var(--text-muted);
-      line-height: 1;
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
-    .module-card h2 {
-      font-size: 15px;
+    .card-title {
+      font-size: 16px;
       font-weight: 800;
+      color: var(--text-main);
       line-height: 1.25;
-      margin-top: auto;
+      letter-spacing: -0.2px;
     }
 
-    .module-card p {
-      font-size: 12px;
-      line-height: 1.42;
+    .popular-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffca28 0%, #ff8f00 100%);
+      color: #2b1800;
+      box-shadow: 0 3px 8px rgba(255, 143, 0, 0.25);
+      text-transform: uppercase;
+    }
+
+    .card-sub {
+      margin-top: 3px;
+      font-size: 12.5px;
+      line-height: 1.38;
       color: var(--text-sub);
     }
 
-    /* Glass Panel for Sub-Pages */
+    .card-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .menu-card:hover .card-chevron {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    /* Glass Panels for Sub-pages */
     .glass-panel {
-      padding: 18px;
+      padding: 17px;
       border-radius: var(--radius-lg);
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      margin-bottom: 14px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      margin-bottom: 13px;
     }
 
     .panel-title {
       font-size: 15px;
       font-weight: 800;
-      margin-bottom: 12px;
+      color: var(--text-main);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .panel-hint {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-sub);
-      line-height: 1.45;
+      line-height: 1.48;
       margin-bottom: 12px;
     }
 
     /* Form Controls */
     .field {
-      margin-bottom: 14px;
-      width: 100%;
+      margin-bottom: 13px;
     }
 
     .field:last-child {
@@ -553,172 +621,189 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--text-sub);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     input, textarea, select {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--glass-border);
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--input-border);
       background: var(--input-bg);
       color: var(--text-main);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     input:focus, textarea:focus, select:focus {
-      border-color: rgba(0, 230, 118, 0.6);
-      box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.14);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.14);
     }
 
     input::placeholder, textarea::placeholder {
-      color: rgba(226, 238, 232, 0.38);
-    }
-
-    select option {
-      background: #0d1614;
-      color: #f3f7f5;
+      color: var(--text-muted);
     }
 
     textarea {
-      min-height: 94px;
+      min-height: 88px;
       resize: vertical;
     }
 
     .row-2 {
       display: grid;
-      grid-template-columns: 106px 1fr;
-      gap: 10px;
+      grid-template-columns: 104px 1fr;
+      gap: 9px;
     }
 
     .btn-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-top: 10px;
       flex-wrap: wrap;
     }
 
     .btn {
       flex: 1;
-      min-width: 124px;
-      padding: 12px 16px;
+      min-width: 115px;
+      padding: 11px 15px;
       border: 1px solid transparent;
-      border-radius: 14px;
-      font-size: 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
-      color: var(--accent-text);
-      background: linear-gradient(135deg, var(--accent) 0%, #25d366 100%);
-      box-shadow: 0 10px 24px rgba(0, 230, 118, 0.22);
-      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      color: #ffffff;
+      background: var(--accent-grad);
+      box-shadow: 0 8px 18px var(--accent-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, filter 0.18s ease;
     }
 
     .btn:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.05);
     }
 
     .btn:active {
       transform: scale(0.97);
     }
 
-    .btn.secondary {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--glass-border);
-      box-shadow: none;
+    .btn.green {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
     }
 
-    .btn.business {
-      color: #041d1a;
-      background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 100%);
-      box-shadow: 0 10px 24px rgba(20, 184, 166, 0.22);
+    .btn.secondary {
+      color: var(--text-main);
+      background: var(--pill-bg);
+      border-color: var(--accent-border);
+      box-shadow: none;
     }
 
     .btn.danger {
-      color: #ffd9d6;
-      background: rgba(239, 68, 68, 0.22);
-      border-color: rgba(239, 68, 68, 0.42);
+      color: #b91c1c;
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.3);
       box-shadow: none;
+    }
+
+    body[data-theme-mode="dark"] .btn.danger {
+      color: #fca5a5;
     }
 
     .btn-sm {
       flex: none;
       min-width: auto;
-      padding: 7px 11px;
+      padding: 6px 10px;
       font-size: 12px;
       border-radius: 10px;
     }
 
-    /* Quick Chips */
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .chip {
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-sub);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .chip:hover {
-      border-color: rgba(0, 230, 118, 0.45);
-      color: var(--text-main);
-    }
-
-    /* Sub-Tabs */
+    /* Tabs */
     .sub-tabs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      gap: 5px;
       padding: 4px;
       border-radius: 14px;
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid var(--glass-border);
-      margin-bottom: 14px;
+      background: rgba(216, 27, 96, 0.08);
+      border: 1px solid rgba(216, 27, 96, 0.14);
+      margin-bottom: 12px;
     }
 
     .sub-tab {
-      padding: 9px 10px;
+      padding: 8px 10px;
       border-radius: 10px;
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
       color: var(--text-sub);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .sub-tab.active {
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 3px 10px rgba(216, 27, 96, 0.14);
+    }
+
+    body[data-theme-mode="dark"] .sub-tab.active {
+      background: var(--accent-grad);
+      color: #ffffff;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Routing Preview Box */
+    .routing-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
       background: var(--accent-soft);
-      border-color: rgba(0, 230, 118, 0.45);
-      color: #eafff2;
+      border: 1px dashed var(--accent-border);
+      font-size: 11.5px;
+      color: var(--text-sub);
+      line-height: 1.48;
+      word-break: break-all;
     }
 
-    .tab-pane {
-      display: none;
+    .routing-box strong {
+      color: var(--accent);
     }
 
-    .tab-pane.active {
-      display: block;
+    /* Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
     }
 
-    /* List Cards */
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--pill-bg);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chip:hover {
+      color: var(--accent);
+    }
+
+    /* Saved Items */
     .item-list {
       display: flex;
       flex-direction: column;
@@ -727,151 +812,251 @@
     }
 
     .saved-item {
-      padding: 13px 14px;
+      padding: 13px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid var(--glass-border);
+      background: var(--pill-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 12px rgba(194, 24, 91, 0.05);
+    }
+
+    .saved-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
     }
 
     .saved-item-text {
       font-size: 13.5px;
-      line-height: 1.5;
+      line-height: 1.48;
       white-space: pre-wrap;
       word-break: break-word;
-      margin-bottom: 10px;
-    }
-
-    .queue-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid var(--glass-border);
-    }
-
-    .queue-item.sent {
-      border-color: rgba(0, 230, 118, 0.4);
-      background: rgba(0, 230, 118, 0.08);
-    }
-
-    .queue-num {
-      font-size: 14px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .queue-meta {
-      font-size: 11px;
-      color: var(--text-sub);
-    }
-
-    .rule-keyword {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(0, 230, 118, 0.35);
-      color: #c8ffe0;
-      margin-bottom: 7px;
+      color: var(--text-main);
     }
 
     .empty-note {
       font-size: 13px;
       color: var(--text-sub);
-      padding: 10px 0;
+      padding: 8px 0;
     }
 
-    /* QR Preview */
+    /* QR Box */
     .qr-wrap {
       display: none;
-      margin-top: 16px;
+      margin-top: 14px;
       text-align: center;
-      padding: 18px;
+      padding: 16px;
       border-radius: var(--radius-md);
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--glass-border);
+      background: var(--pill-bg);
+      border: 1px solid var(--card-border);
     }
 
-    .qr-wrap.visible {
-      display: block;
-    }
+    .qr-wrap.visible { display: block; }
 
     .qr-wrap img {
-      width: 210px;
-      height: 210px;
-      border-radius: 16px;
+      width: 205px;
+      height: 205px;
+      border-radius: 14px;
       background: #fff;
-      padding: 10px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      padding: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
     }
 
     .qr-link {
       display: block;
-      margin-top: 10px;
+      margin-top: 9px;
       font-size: 12px;
+      font-weight: 600;
       color: var(--accent);
       word-break: break-all;
     }
 
-    /* Theme Grid */
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Live Chat Bubble Preview (WA Web & Draft Preview) */
+    .wa-preview-screen {
+      margin-top: 10px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+    }
+
+    .wa-preview-header {
+      background: #075e54;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
-    @media (min-width: 640px) {
-      .theme-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+    .wa-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #128c7e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .wa-preview-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .wa-preview-status {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .wa-preview-body {
+      background-color: #ece5dd;
+      background-image: radial-gradient(rgba(7, 94, 84, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+      padding: 16px 12px;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .wa-bubble {
+      max-width: 86%;
+      padding: 8px 11px 6px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #111827;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .wa-bubble.out {
+      align-self: flex-end;
+      background: #d9fdd3;
+      border-top-right-radius: 3px;
+    }
+
+    .wa-bubble.in {
+      align-self: flex-start;
+      background: #ffffff;
+      border-top-left-radius: 3px;
+    }
+
+    .wa-bubble-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      font-size: 10px;
+      color: #6b7280;
+      margin-top: 3px;
+    }
+
+    .wa-ticks {
+      color: #3b82f6;
+      font-weight: 800;
+    }
+
+    /* Stats Grid (Backup & Restore) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--pill-bg);
+      border: 1px solid var(--card-border);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    /* Theme Cards */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     .theme-card {
-      padding: 16px 13px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
-      color: #fff;
+      padding: 14px 12px;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.7);
       font-size: 13px;
       font-weight: 800;
       text-align: left;
       cursor: pointer;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.16s ease, border-color 0.18s ease;
     }
 
     .theme-card.active {
       border-color: var(--accent);
-      box-shadow: 0 0 18px var(--accent-glow);
+      box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.22);
     }
 
     .theme-card:active {
       transform: scale(0.96);
     }
 
-    /* Dual WhatsApp Bottom-Sheet Dialog (Native <dialog> + top-layer transitions) */
+    /* Native <dialog> Bottom Sheet for Dual WhatsApp "Ask Every Time" */
     dialog.wa-sheet {
       width: min(100%, 480px);
       max-width: 100%;
       margin: auto auto 0;
       padding: 0;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       border-bottom: none;
-      border-radius: 26px 26px 0 0;
-      background: linear-gradient(180deg, rgba(16, 26, 23, 0.96) 0%, rgba(8, 12, 16, 0.98) 100%);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
+      border-radius: 28px 28px 0 0;
+      background: linear-gradient(180deg, rgba(255, 248, 251, 0.97) 0%, rgba(255, 238, 244, 0.99) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       color: var(--text-main);
-      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 -18px 50px rgba(173, 20, 87, 0.22);
       opacity: 0;
       transition-property: opacity, transform, display, overlay;
       transition-duration: 0.26s;
       transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
       transition-behavior: allow-discrete;
+    }
+
+    body[data-theme-mode="dark"] dialog.wa-sheet {
+      border-color: rgba(255, 255, 255, 0.18);
+      background: linear-gradient(180deg, rgba(30, 16, 36, 0.97) 0%, rgba(15, 10, 20, 0.99) 100%);
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6);
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -887,7 +1072,7 @@
     dialog.wa-sheet::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
-      background-color: rgba(0, 0, 0, 0);
+      background-color: rgba(27, 17, 28, 0);
       backdrop-filter: blur(0px);
       -webkit-backdrop-filter: blur(0px);
       transition-property: background-color, backdrop-filter, display, overlay;
@@ -919,14 +1104,14 @@
     }
 
     dialog.wa-sheet[open]:where(:not([data-closing]))::backdrop {
-      background-color: rgba(0, 0, 0, 0.62);
+      background-color: rgba(27, 17, 28, 0.42);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
 
     @starting-style {
       dialog.wa-sheet[open]:where(:not([data-closing]))::backdrop {
-        background-color: rgba(0, 0, 0, 0);
+        background-color: rgba(27, 17, 28, 0);
         backdrop-filter: blur(0px);
         -webkit-backdrop-filter: blur(0px);
       }
@@ -947,15 +1132,16 @@
       width: 44px;
       height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(216, 27, 96, 0.24);
       margin: 0 auto 14px;
     }
 
     .sheet-title {
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 900;
       text-align: center;
       margin-bottom: 4px;
+      color: var(--text-main);
     }
 
     .sheet-preview {
@@ -970,64 +1156,68 @@
     .sheet-actions {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .sheet-choice {
       width: 100%;
-      padding: 16px 16px;
+      padding: 14px 15px;
       border-radius: 18px;
-      border: 1px solid rgba(0, 230, 118, 0.4);
-      background: linear-gradient(135deg, rgba(0, 230, 118, 0.2), rgba(255, 255, 255, 0.05));
-      color: var(--text-main);
+      border: 1.5px solid rgba(22, 163, 74, 0.32);
+      background: rgba(255, 255, 255, 0.85);
+      color: #1b111c;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       text-align: left;
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.1);
+      transition: transform 0.15s ease, border-color 0.18s ease;
     }
 
-    .sheet-choice:hover {
-      border-color: rgba(0, 230, 118, 0.72);
-      background: linear-gradient(135deg, rgba(0, 230, 118, 0.28), rgba(255, 255, 255, 0.08));
+    body[data-theme-mode="dark"] .sheet-choice {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8f2f6;
+    }
+
+    .sheet-choice.business {
+      border-color: rgba(13, 148, 136, 0.36);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.1);
     }
 
     .sheet-choice:active {
       transform: scale(0.98);
     }
 
-    .sheet-choice.business {
-      border-color: rgba(45, 212, 191, 0.45);
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.22), rgba(255, 255, 255, 0.05));
-    }
-
-    .sheet-choice.business:hover {
-      border-color: rgba(45, 212, 191, 0.78);
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.3), rgba(255, 255, 255, 0.08));
-    }
-
     .sheet-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      background: linear-gradient(135deg, #22c55e, #15803d);
       flex-shrink: 0;
     }
 
+    .sheet-choice.business .sheet-icon {
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+    }
+
+    .sheet-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
     .sheet-choice-title {
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 800;
       display: block;
     }
 
     .sheet-choice-pkg {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-sub);
       display: block;
       margin-top: 2px;
@@ -1035,11 +1225,11 @@
 
     .sheet-cancel {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 11px;
       padding: 12px;
       border-radius: 14px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--accent-border);
+      background: var(--pill-bg);
       color: var(--text-sub);
       font-size: 13.5px;
       font-weight: 700;
@@ -1057,11 +1247,10 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(22px + env(safe-area-inset-bottom));
+      bottom: calc(20px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(16px);
-      background: rgba(7, 14, 12, 0.94);
-      border: 1px solid rgba(0, 230, 118, 0.35);
-      color: #f3f7f5;
+      background: rgba(27, 17, 28, 0.92);
+      color: #ffffff;
       font-size: 12.5px;
       font-weight: 600;
       padding: 10px 16px;
@@ -1072,7 +1261,7 @@
       z-index: 40;
       max-width: calc(100vw - 28px);
       text-align: center;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 26px rgba(27, 17, 28, 0.28);
     }
 
     .toast.show {
@@ -1084,67 +1273,63 @@
       display: none;
     }
 
-    .routing-box {
-      padding: 11px 13px;
-      border-radius: 13px;
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px dashed rgba(0, 230, 118, 0.3);
-      font-size: 11.5px;
-      color: var(--text-sub);
-      line-height: 1.5;
-      word-break: break-all;
-      margin-top: 12px;
-    }
-
-    .routing-box strong {
-      color: var(--accent);
-    }
-
     .footer-note {
       margin-top: auto;
-      padding-top: 22px;
+      padding-top: 20px;
       text-align: center;
       font-size: 11.5px;
+      font-weight: 600;
       color: var(--text-muted);
     }
   </style>
 </head>
-<body>
-  <div class="bg-overlay" aria-hidden="true"></div>
+<body data-theme-mode="light">
+  <!-- Abstract Geometric Decorative Blobs -->
+  <div class="decor-blobs" aria-hidden="true">
+    <div class="blob blob-top-right"></div>
+    <div class="blob blob-top-yellow"></div>
+    <div class="blob blob-top-left"></div>
+    <div class="blob blob-ring"></div>
+    <div class="blob blob-dot"></div>
+    <div class="blob blob-bottom-left"></div>
+    <div class="blob blob-bottom-yellow"></div>
+  </div>
 
   <div class="app-shell">
-    <!-- Sticky Top Bar: Brand + Global Dual WhatsApp Routing Toggle -->
+    <!-- Sticky Top Dual WhatsApp Routing Toggle Bar -->
     <header class="top-bar">
-      <div class="brand-row">
-        <div class="brand-left">
-          <img src="icon-192.png" alt="" class="brand-logo" width="34" height="34" />
-          <div style="min-width:0">
-            <div class="brand-title">WA <span>Advance</span></div>
-            <div class="brand-sub" id="activeModeHint">Dual WhatsApp Routing সক্রিয়</div>
-          </div>
+      <div class="top-meta-row">
+        <div class="mini-brand">
+          <img src="icon-192.png" alt="" width="24" height="24" />
+          <span id="activeModeHint">Dual WA: Ask Every Time</span>
         </div>
-        <div class="status-badges">
+        <div class="top-actions">
           <span class="offline-pill" id="offlinePill">অফলাইন</span>
-          <span class="env-badge" id="envBadge">Web</span>
+          <button class="pill-btn" type="button" id="openThemesBtn" aria-label="Themes পরিবর্তন করুন">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0 0 14c1.1 0 2 .9 2 2a4 4 0 0 1-4 4"/></svg>
+            Themes
+          </button>
         </div>
       </div>
 
-      <div class="wa-toggle" role="radiogroup" aria-label="ডিফল্ট WhatsApp রাউটিং নির্বাচন করুন" id="waToggleGroup">
+      <div class="wa-toggle" role="radiogroup" aria-label="Dual WhatsApp রাউটিং নির্বাচন" id="waToggleGroup">
         <button class="wa-toggle-btn" type="button" role="radio" aria-checked="false" data-wa-mode="personal">
-          <span class="dot personal" aria-hidden="true"></span>WhatsApp
+          <span class="wa-dot personal" aria-hidden="true"></span>WhatsApp
         </button>
         <button class="wa-toggle-btn" type="button" role="radio" aria-checked="false" data-wa-mode="business">
-          <span class="dot business" aria-hidden="true"></span>WA Business
+          <span class="wa-dot business" aria-hidden="true"></span>WA Business
         </button>
         <button class="wa-toggle-btn" type="button" role="radio" aria-checked="true" data-wa-mode="ask">
-          <span class="dot ask" aria-hidden="true"></span>Ask Every Time
+          <span class="wa-dot ask" aria-hidden="true"></span>Ask Every Time
         </button>
       </div>
     </header>
 
-    <!-- Sub-page Navigation Header -->
+    <!-- Sub-page Header -->
     <div class="tool-header" id="toolHeader">
-      <button class="back-btn" id="backBtn" type="button" aria-label="হোমে ফিরে যান">&#8592;</button>
+      <button class="back-btn" id="backBtn" type="button" aria-label="হোমে ফিরে যান">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
       <div class="tool-header-meta">
         <div class="tool-header-title" id="toolHeaderTitle"></div>
         <div class="tool-header-sub" id="toolHeaderSub"></div>
@@ -1152,83 +1337,113 @@
     </div>
 
     <main>
-      <!-- Home View (Full App View + 6 Glassmorphism Module Cards) -->
+      <!-- Home View: Advance Tools WhatsApp -->
       <section class="view active" id="view-home">
-        <div class="hero-card">
-          <div>
-            <h1>Advance Tools <span>WhatsApp</span></h1>
-            <p>নম্বর সেভ ছাড়া ডাইরেক্ট চ্যাট, বাল্ক ও বিজনেস কিউ, QR কোড, মেসেজ লিস্ট এবং Dual WhatsApp স্মার্ট রাউটিং—সব এক স্ক্রিনে।</p>
-          </div>
-          <div class="hero-route-chip" id="heroRouteChip">
-            <span class="dot ask" id="heroRouteDot" aria-hidden="true"></span>
-            <span id="heroRouteText">প্রতিবার জিজ্ঞাসা করবে</span>
-          </div>
+        <div class="home-hero">
+          <h1>Advance Tools<span class="brand-pink">WhatsApp</span></h1>
+          <p class="home-hero-sub">Direct Chat • Auto Reply • Vault • Themes</p>
         </div>
 
-        <nav class="module-grid" aria-label="WA Advance মডিউলসমূহ">
-          <button class="module-card" type="button" data-open="direct" data-title="ডাইরেক্ট চ্যাট" data-sub="নম্বর সেভ না করেই সরাসরি WhatsApp-এ পাঠান">
-            <div class="module-top">
-              <span class="icon-orb" aria-hidden="true">💬</span>
-              <span class="module-arrow" aria-hidden="true">&#8250;</span>
-            </div>
-            <h2>ডাইরেক্ট চ্যাট</h2>
-            <p>কান্ট্রি কোড ও মেসেজসহ ১ ক্লিকে Personal বা Business WhatsApp-এ পাঠান।</p>
+        <nav class="menu-list" aria-label="Advance Tools মডিউল লিস্ট">
+          <!-- 1. Direct Chat & QR -->
+          <button class="menu-card" type="button" data-open="direct" data-title="Direct Chat & QR" data-sub="Message without saving number + QR code">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title-row">
+                <span class="card-title">Direct Chat &amp; QR</span>
+                <span class="popular-badge">POPULAR</span>
+              </span>
+              <span class="card-sub">Message without saving number + QR code</span>
+            </span>
+            <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
 
-          <button class="module-card" type="button" data-open="bulk" data-title="বাল্ক ও বিজনেস টুলস" data-sub="একাধিক নম্বরে কিউ সেন্ড ও বিজনেস চ্যাট লিংক" data-accent="teal">
-            <div class="module-top">
-              <span class="icon-orb" aria-hidden="true">🚀</span>
-              <span class="module-arrow" aria-hidden="true">&#8250;</span>
-            </div>
-            <h2>বাল্ক ও বিজনেস টুলস</h2>
-            <p>একাধিক নম্বরের লিস্ট তৈরি করে একে একে সেন্ড এবং শেয়ারযোগ্য লিংক বানান।</p>
+          <!-- 2. Auto Reply -->
+          <button class="menu-card" type="button" data-open="autoreply" data-title="Auto Reply" data-sub="Keyword rules & live tester">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="16" y1="16" x2="16.01" y2="16"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title-row">
+                <span class="card-title">Auto Reply</span>
+              </span>
+              <span class="card-sub">Keyword rules &amp; live tester</span>
+            </span>
+            <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
 
-          <button class="module-card" type="button" data-open="qr" data-title="QR কোড জেনারেটর" data-sub="যেকোনো নম্বর ও মেসেজের স্ক্যানযোগ্য QR কোড">
-            <div class="module-top">
-              <span class="icon-orb" aria-hidden="true">📱</span>
-              <span class="module-arrow" aria-hidden="true">&#8250;</span>
-            </div>
-            <h2>QR কোড জেনারেটর</h2>
-            <p>গ্রাহকের জন্য WhatsApp QR কোড, ডাইরেক্ট লিংক কপি ও শেয়ার করুন।</p>
+          <!-- 3. Message Vault -->
+          <button class="menu-card" type="button" data-open="vault" data-title="Message Vault" data-sub="Save, search & copy notes">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title-row">
+                <span class="card-title">Message Vault</span>
+              </span>
+              <span class="card-sub">Save, search &amp; copy notes</span>
+            </span>
+            <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
 
-          <button class="module-card" type="button" data-open="messages" data-title="মেসেজ লিস্ট" data-sub="সংরক্ষিত মেসেজ ও কুইক টেমপ্লেট ম্যানেজার" data-accent="pink">
-            <div class="module-top">
-              <span class="icon-orb" aria-hidden="true">📝</span>
-              <span class="module-arrow" aria-hidden="true">&#8250;</span>
-            </div>
-            <h2>মেসেজ লিস্ট</h2>
-            <p>প্রয়োজনীয় মেসেজ ও কুইক টেমপ্লেট সেভ করুন এবং Dual WA দিয়ে পাঠান।</p>
+          <!-- 4. Auto Mention -->
+          <button class="menu-card" type="button" data-open="mention" data-title="Auto Mention" data-sub="মেসেজ লিস্ট সাজিয়ে রাখুন ও কপি করুন">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title-row">
+                <span class="card-title">Auto Mention</span>
+              </span>
+              <span class="card-sub">মেসেজ লিস্ট সাজিয়ে রাখুন ও কপি করুন</span>
+            </span>
+            <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
 
-          <button class="module-card" type="button" data-open="rules" data-title="রিপ্লাই রুলস" data-sub="কীওয়ার্ড অনুযায়ী দ্রুত উত্তর সংরক্ষণ" data-accent="teal">
-            <div class="module-top">
-              <span class="icon-orb" aria-hidden="true">🤖</span>
-              <span class="module-arrow" aria-hidden="true">&#8250;</span>
-            </div>
-            <h2>রিপ্লাই রুলস</h2>
-            <p>দাম, লোকেশন বা অর্ডার সংক্রান্ত কীওয়ার্ডভিত্তিক উত্তর সাজিয়ে রাখুন।</p>
+          <!-- 5. WA Web & Draft Preview -->
+          <button class="menu-card" type="button" data-open="preview" data-title="WA Web & Draft Preview" data-sub="Quick-connect + live chat bubble preview">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title-row">
+                <span class="card-title">WA Web &amp; Draft Preview</span>
+              </span>
+              <span class="card-sub">Quick-connect + live chat bubble preview</span>
+            </span>
+            <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
 
-          <button class="module-card" type="button" data-open="themes" data-title="থিম / সেটিংস" data-sub="থিম, ব্যাকগ্রাউন্ড ও Dual WhatsApp ডিফল্ট" data-accent="pink">
-            <div class="module-top">
-              <span class="icon-orb" aria-hidden="true">🎨</span>
-              <span class="module-arrow" aria-hidden="true">&#8250;</span>
-            </div>
-            <h2>থিম / সেটিংস</h2>
-            <p>ডার্ক গ্লাস থিম, কাস্টম ব্যাকগ্রাউন্ড, রাউটিং ও অ্যাপ আপডেট নিয়ন্ত্রণ করুন।</p>
+          <!-- 6. Backup & Restore -->
+          <button class="menu-card" type="button" data-open="backup" data-title="Backup & Restore" data-sub="Export & restore JSON">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </span>
+            <span class="card-body">
+              <span class="card-title-row">
+                <span class="card-title">Backup &amp; Restore</span>
+              </span>
+              <span class="card-sub">Export &amp; restore JSON</span>
+            </span>
+            <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
         </nav>
       </section>
 
-      <!-- Direct Chat View -->
+      <!-- 1. Direct Chat & QR View -->
       <section class="view" id="view-direct">
+        <div class="sub-tabs" role="tablist" aria-label="Direct Chat ও QR">
+          <button class="sub-tab active" type="button" role="tab" aria-selected="true" data-direct-tab="chat">Direct Chat</button>
+          <button class="sub-tab" type="button" role="tab" aria-selected="false" data-direct-tab="qr">QR Code</button>
+        </div>
+
         <div class="glass-panel">
           <div class="field">
-            <label for="directCode">কান্ট্রি কোড ও মোবাইল নম্বর</label>
+            <label for="directCode">Country Code &amp; Phone Number</label>
             <div class="row-2">
-              <select id="directCode" aria-label="কান্ট্রি কোড">
+              <select id="directCode" aria-label="Country code">
                 <option value="880" selected>+880</option>
                 <option value="91">+91</option>
                 <option value="92">+92</option>
@@ -1243,203 +1458,249 @@
           </div>
 
           <div class="field">
-            <label for="directMsg">মেসেজ (ঐচ্ছিক)</label>
+            <label for="directMsg">Message (optional)</label>
             <textarea id="directMsg" placeholder="আপনার মেসেজ লিখুন..."></textarea>
-            <div class="chip-row" id="directTplChips" aria-label="কুইক টেমপ্লেট বাছাই"></div>
+            <div class="chip-row" id="directTplChips"></div>
           </div>
 
-          <div class="btn-row">
-            <button class="btn" id="directSendBtn" type="button">WhatsApp-এ পাঠান</button>
-            <button class="btn secondary" id="directCopyBtn" type="button">লিংক কপি</button>
+          <div class="tab-pane active" id="direct-pane-chat">
+            <div class="btn-row">
+              <button class="btn green" id="directSendBtn" type="button">Send on WhatsApp</button>
+              <button class="btn secondary" id="directCopyBtn" type="button">Copy wa.me Link</button>
+            </div>
+            <div class="routing-box" id="directRoutingPreview"></div>
           </div>
 
-          <div class="routing-box" id="directRoutingPreview"></div>
+          <div class="tab-pane" id="direct-pane-qr">
+            <div class="btn-row">
+              <button class="btn" id="qrGenBtn" type="button">Generate QR</button>
+              <button class="btn green" id="qrSendBtn" type="button">Open via Dual WA</button>
+              <button class="btn secondary" id="qrCopyBtn" type="button">Copy Link</button>
+            </div>
+            <div class="qr-wrap" id="qrWrap">
+              <img id="qrImg" alt="WhatsApp QR Code" />
+              <a class="qr-link" id="qrLink" target="_blank" rel="noopener noreferrer"></a>
+              <p class="empty-note" id="qrStatus"></p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- Bulk & Business Tools View -->
-      <section class="view" id="view-bulk">
+      <!-- 2. Auto Reply View (Keyword Rules + Live Tester) -->
+      <section class="view" id="view-autoreply">
         <div class="glass-panel">
-          <div class="panel-title">
-            <span>বাল্ক মেসেজ কিউ</span>
-            <span class="env-badge" id="bulkProgressBadge">0 / 0 সম্পন্ন</span>
-          </div>
-          <p class="panel-hint">প্রতি লাইনে একটি করে (বা কমা দিয়ে) নম্বর লিখুন। Android-এ আপনার নির্বাচিত Personal বা Business অ্যাপে এক-ট্যাপে প্রতিটি নম্বর ওপেন হবে।</p>
-
+          <div class="panel-title"><span>Live Auto Reply Tester</span></div>
+          <p class="panel-hint">যেকোনো ইনকামিং মেসেজ লিখে দেখুন আপনার কোন রুলটি ট্রিগার হবে।</p>
           <div class="field">
-            <label for="bulkCode">কান্ট্রি কোড</label>
-            <select id="bulkCode" aria-label="বাল্ক কান্ট্রি কোড">
-              <option value="880" selected>+880 (Bangladesh)</option>
-              <option value="91">+91 (India)</option>
-              <option value="92">+92 (Pakistan)</option>
-              <option value="966">+966 (Saudi Arabia)</option>
-              <option value="971">+971 (UAE)</option>
-              <option value="60">+60 (Malaysia)</option>
-              <option value="44">+44 (UK)</option>
-              <option value="1">+1 (USA/Canada)</option>
+            <label for="testerInput">Incoming Message</label>
+            <input id="testerInput" type="text" placeholder="যেমন: price কত? অথবা location দিন" />
+          </div>
+          <div class="routing-box" id="testerResult"></div>
+          <div class="btn-row" id="testerActions" style="display:none;">
+            <button class="btn green btn-sm" id="testerSendBtn" type="button">Send Reply</button>
+            <button class="btn secondary btn-sm" id="testerCopyBtn" type="button">Copy Reply</button>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="panel-title"><span>Add Keyword Rule</span></div>
+          <div class="field">
+            <label for="ruleKeyInput">Keyword</label>
+            <input id="ruleKeyInput" type="text" placeholder="e.g. price, location, সময়" />
+          </div>
+          <div class="field">
+            <label for="ruleMatchSelect">Match Type</label>
+            <select id="ruleMatchSelect">
+              <option value="contains" selected>Contains keyword</option>
+              <option value="exact">Exact match</option>
             </select>
           </div>
-
           <div class="field">
-            <label for="bulkNumbers">মোবাইল নম্বরসমূহ</label>
-            <textarea id="bulkNumbers" placeholder="017XXXXXXXX&#10;018XXXXXXXX&#10;019XXXXXXXX"></textarea>
-          </div>
-
-          <div class="field">
-            <label for="bulkMsg">কমন মেসেজ</label>
-            <textarea id="bulkMsg" placeholder="সবার জন্য যে মেসেজটি পাঠাতে চান..."></textarea>
-          </div>
-
-          <div class="btn-row">
-            <button class="btn" id="buildQueueBtn" type="button">কিউ তৈরি করুন</button>
-            <button class="btn business" id="sendNextBtn" type="button">পরেরটিতে পাঠান</button>
-            <button class="btn secondary" id="clearQueueBtn" type="button">ক্লিয়ার</button>
-          </div>
-
-          <div class="item-list" id="bulkQueueList"></div>
-        </div>
-
-        <div class="glass-panel">
-          <div class="panel-title"><span>বিজনেস কুইক টেমপ্লেট</span></div>
-          <div class="item-list" id="bulkTplList"></div>
-        </div>
-      </section>
-
-      <!-- QR Generator View -->
-      <section class="view" id="view-qr">
-        <div class="glass-panel">
-          <div class="field">
-            <label for="qrCode">কান্ট্রি কোড ও মোবাইল নম্বর</label>
-            <div class="row-2">
-              <select id="qrCode" aria-label="QR কান্ট্রি কোড">
-                <option value="880" selected>+880</option>
-                <option value="91">+91</option>
-                <option value="92">+92</option>
-                <option value="966">+966</option>
-                <option value="971">+971</option>
-                <option value="60">+60</option>
-                <option value="44">+44</option>
-                <option value="1">+1</option>
-              </select>
-              <input id="qrPhone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="qrMsg">প্রি-ফিল্ড মেসেজ (ঐচ্ছিক)</label>
-            <textarea id="qrMsg" placeholder="স্ক্যান করলে এই মেসেজ দেখাবে..."></textarea>
-          </div>
-
-          <div class="btn-row">
-            <button class="btn" id="qrGenBtn" type="button">QR তৈরি করুন</button>
-            <button class="btn business" id="qrSendBtn" type="button">WhatsApp-এ খুলুন</button>
-            <button class="btn secondary" id="qrCopyBtn" type="button">লিংক কপি</button>
-          </div>
-
-          <div class="qr-wrap" id="qrWrap">
-            <img id="qrImg" alt="WhatsApp QR কোড" />
-            <a class="qr-link" id="qrLink" target="_blank" rel="noopener noreferrer"></a>
-            <p class="empty-note" id="qrStatus"></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Message List + Quick Templates View -->
-      <section class="view" id="view-messages">
-        <div class="sub-tabs" role="tablist" aria-label="মেসেজ লিস্ট ও টেমপ্লেট">
-          <button class="sub-tab active" type="button" role="tab" aria-selected="true" data-tab="saved">সংরক্ষিত মেসেজ</button>
-          <button class="sub-tab" type="button" role="tab" aria-selected="false" data-tab="templates">কুইক টেমপ্লেট</button>
-        </div>
-
-        <div class="tab-pane active" id="pane-saved">
-          <div class="glass-panel">
-            <div class="field">
-              <label for="newMsgInput">নতুন মেসেজ সেভ করুন</label>
-              <textarea id="newMsgInput" placeholder="বারবার প্রয়োজন হয় এমন মেসেজ লিখুন..."></textarea>
-            </div>
-            <div class="btn-row">
-              <button class="btn" id="addMsgBtn" type="button">সেভ করুন</button>
-            </div>
-            <div class="item-list" id="msgList"></div>
-          </div>
-        </div>
-
-        <div class="tab-pane" id="pane-templates">
-          <div class="glass-panel">
-            <div class="field">
-              <label for="newTplInput">নতুন টেমপ্লেট যোগ করুন</label>
-              <textarea id="newTplInput" placeholder="আপনার কাস্টম কুইক টেমপ্লেট লিখুন..."></textarea>
-            </div>
-            <div class="btn-row">
-              <button class="btn" id="addTplBtn" type="button">টেমপ্লেট যোগ করুন</button>
-            </div>
-            <div class="item-list" id="tplList"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Reply Rules View -->
-      <section class="view" id="view-rules">
-        <div class="glass-panel">
-          <div class="field">
-            <label for="ruleKeyInput">কীওয়ার্ড</label>
-            <input id="ruleKeyInput" type="text" placeholder="যেমন: price, location, সময়" />
-          </div>
-          <div class="field">
-            <label for="ruleReplyInput">রিপ্লাই মেসেজ</label>
-            <textarea id="ruleReplyInput" placeholder="এই কীওয়ার্ড এলে কী উত্তর দেবেন..."></textarea>
+            <label for="ruleReplyInput">Reply Message</label>
+            <textarea id="ruleReplyInput" placeholder="এই কীওয়ার্ড এলে যে উত্তর দেবেন..."></textarea>
           </div>
           <div class="btn-row">
-            <button class="btn" id="addRuleBtn" type="button">রুল সেভ করুন</button>
-          </div>
-        </div>
-
-        <div class="glass-panel">
-          <div class="field">
-            <label for="ruleSearchInput">রুল খুঁজুন</label>
-            <input id="ruleSearchInput" type="search" placeholder="কীওয়ার্ড বা লেখা দিয়ে ফিল্টার করুন..." />
+            <button class="btn" id="addRuleBtn" type="button">Save Rule</button>
           </div>
           <div class="item-list" id="ruleList"></div>
         </div>
       </section>
 
-      <!-- Theme / Settings View -->
+      <!-- 3. Message Vault View -->
+      <section class="view" id="view-vault">
+        <div class="glass-panel">
+          <div class="panel-title"><span>Add Note to Vault</span></div>
+          <div class="field">
+            <label for="vaultTagInput">Title / Tag (optional)</label>
+            <input id="vaultTagInput" type="text" placeholder="e.g. Bank Info, Order Reply, Address" />
+          </div>
+          <div class="field">
+            <label for="vaultTextInput">Message / Note</label>
+            <textarea id="vaultTextInput" placeholder="সংরক্ষণ করার জন্য মেসেজ বা নোট লিখুন..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="addVaultBtn" type="button">Save to Vault</button>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="field">
+            <label for="vaultSearchInput">Search Vault Notes</label>
+            <input id="vaultSearchInput" type="search" placeholder="Search by tag or content..." />
+          </div>
+          <div class="item-list" id="vaultList"></div>
+        </div>
+      </section>
+
+      <!-- 4. Auto Mention View (মেসেজ লিস্ট সাজিয়ে রাখুন ও কপি করুন) -->
+      <section class="view" id="view-mention">
+        <div class="glass-panel">
+          <div class="panel-title"><span>Auto Mention Builder</span></div>
+          <p class="panel-hint">নাম/ট্যাগ এবং মেসেজ সাজিয়ে এক ক্লিকে কপি বা Dual WhatsApp-এ পাঠান।</p>
+          <div class="field">
+            <label for="mentionNamesInput">Names / Mentions (প্রতি লাইনে বা কমা দিয়ে)</label>
+            <textarea id="mentionNamesInput" placeholder="@Rahim&#10;@Karim&#10;@Team"></textarea>
+          </div>
+          <div class="field">
+            <label for="mentionMsgInput">Message Text</label>
+            <textarea id="mentionMsgInput" placeholder="আজ সন্ধ্যা ৭টায় মিটিং আছে।"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="addMentionBtn" type="button">Add to List</button>
+            <button class="btn secondary" id="copyAllMentionsBtn" type="button">Copy All</button>
+          </div>
+          <div class="item-list" id="mentionList"></div>
+        </div>
+      </section>
+
+      <!-- 5. WA Web & Draft Preview View -->
+      <section class="view" id="view-preview">
+        <div class="glass-panel">
+          <div class="panel-title"><span>WA Web Quick-Connect</span></div>
+          <p class="panel-hint">ব্রাউজার থেকে দ্রুত WhatsApp Web খুলুন বা আপনার ড্রাফট মেসেজটি লাইভ চ্যাট বাবলে দেখে তারপর পাঠান।</p>
+          <div class="btn-row">
+            <a class="btn green" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open WA Web</a>
+            <button class="btn secondary" id="previewSendBtn" type="button">Send Draft via Dual WA</button>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="panel-title"><span>Live Draft Bubble Preview</span></div>
+          <div class="field">
+            <label for="previewNameInput">Contact Name</label>
+            <input id="previewNameInput" type="text" value="Customer" placeholder="Contact name" />
+          </div>
+          <div class="field">
+            <label for="previewPhoneInput">Recipient Phone (optional, with code)</label>
+            <input id="previewPhoneInput" type="tel" inputmode="numeric" placeholder="8801XXXXXXXXX" />
+          </div>
+          <div class="field">
+            <label for="previewSideSelect">Bubble Type</label>
+            <select id="previewSideSelect">
+              <option value="out" selected>Outgoing (Green)</option>
+              <option value="in">Incoming (White)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="previewDraftInput">Draft Message</label>
+            <textarea id="previewDraftInput" placeholder="এখানে লিখলে নিচের চ্যাট বাবলে লাইভ দেখাবে...">আসসালামু আলাইকুম! আপনার অর্ডারটি কনফার্ম করা হয়েছে। ধন্যবাদ।</textarea>
+          </div>
+
+          <div class="wa-preview-screen">
+            <div class="wa-preview-header">
+              <div class="wa-avatar" id="previewAvatar">C</div>
+              <div>
+                <div class="wa-preview-name" id="previewHeaderName">Customer</div>
+                <div class="wa-preview-status">online • draft preview</div>
+              </div>
+            </div>
+            <div class="wa-preview-body">
+              <div class="wa-bubble out" id="previewBubble">
+                <span id="previewBubbleText"></span>
+                <div class="wa-bubble-meta">
+                  <span id="previewTime">12:00 PM</span>
+                  <span class="wa-ticks" id="previewTicks">✓✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn secondary" id="previewCopyBtn" type="button">Copy Draft</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Backup & Restore View -->
+      <section class="view" id="view-backup">
+        <div class="glass-panel">
+          <div class="panel-title"><span>Data Summary</span></div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-num" id="statRules">0</div>
+              <div class="stat-label">Auto Reply Rules</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="statVault">0</div>
+              <div class="stat-label">Vault Notes</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="statMentions">0</div>
+              <div class="stat-label">Mention Items</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="statMode">ASK</div>
+              <div class="stat-label">Dual WA Mode</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="exportJsonBtn" type="button">Export JSON</button>
+            <button class="btn secondary" id="copyJsonBtn" type="button">Copy JSON</button>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="panel-title"><span>Restore from JSON</span></div>
+          <p class="panel-hint">আগের এক্সপোর্ট করা `.json` ফাইল আপলোড করুন অথবা JSON টেক্সট পেস্ট করে Restore করুন।</p>
+          <input class="file-input-hidden" id="restoreFileInput" type="file" accept=".json,application/json" />
+          <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
+            <button class="btn secondary" id="restoreFileBtn" type="button">Choose JSON File</button>
+          </div>
+          <div class="field">
+            <label for="restoreJsonInput">Or Paste JSON Backup</label>
+            <textarea id="restoreJsonInput" placeholder='{"version": 1, "rules": [], "vault": [], "mentions": []}'></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn green" id="restorePasteBtn" type="button">Restore JSON</button>
+            <button class="btn secondary" id="checkUpdateBtn" type="button">Check App Update</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Themes View (opened via top Themes pill) -->
       <section class="view" id="view-themes">
         <div class="glass-panel">
-          <div class="panel-title"><span>Dual WhatsApp ডিফল্ট রাউটিং</span></div>
-          <p class="panel-hint">উপরের গ্লোবাল টগল বারের সাথেই এটি সিঙ্ক থাকে এবং সব পেজে একসাথে কাজ করে।</p>
-          <div class="btn-row" id="settingsModeBtns">
-            <button class="btn secondary btn-sm" type="button" data-wa-set="personal">WhatsApp Personal</button>
-            <button class="btn secondary btn-sm" type="button" data-wa-set="business">WA Business</button>
-            <button class="btn secondary btn-sm" type="button" data-wa-set="ask">Ask Every Time</button>
-          </div>
-          <div class="routing-box" id="settingsRoutingInfo"></div>
-        </div>
-
-        <div class="glass-panel">
-          <div class="panel-title"><span>থিম নির্বাচন করুন</span></div>
+          <div class="panel-title"><span>Choose Theme</span></div>
           <div class="theme-grid" id="themeGrid"></div>
-          <div class="btn-row" style="margin-top: 14px;">
+          <div class="btn-row" style="margin-top: 12px;">
             <input class="file-input-hidden" id="bgFileInput" type="file" accept="image/*" />
-            <button class="btn secondary" id="uploadBgBtn" type="button">কাস্টম ছবি দিন</button>
-            <button class="btn danger" id="resetThemeBtn" type="button">রিসেট</button>
+            <button class="btn secondary" id="uploadBgBtn" type="button">Custom Background</button>
+            <button class="btn danger" id="resetThemeBtn" type="button">Reset Theme</button>
           </div>
         </div>
 
         <div class="glass-panel">
-          <div class="panel-title"><span>অ্যাপ আপডেট</span></div>
-          <p class="panel-hint">Network-First Service Worker সক্রিয় আছে—নতুন আপডেট এলে নিজে থেকেই চলে আসবে।</p>
-          <div class="btn-row">
-            <button class="btn secondary" id="checkUpdateBtn" type="button">এখনই আপডেট চেক করুন</button>
-          </div>
+          <div class="panel-title"><span>Dual WhatsApp Routing Info</span></div>
+          <div class="routing-box" id="settingsRoutingInfo"></div>
         </div>
       </section>
     </main>
 
-    <footer class="footer-note">WA Advance • Full App View &amp; Dual WhatsApp Routing</footer>
+    <footer class="footer-note">Advance Tools WhatsApp • Pink/Peach Glass UI &amp; Dual WA Routing</footer>
   </div>
 
-  <!-- Bottom-Sheet Dialog for "Ask Every Time" -->
+  <!-- Native <dialog> Bottom-Sheet Popup for "Ask Every Time" -->
   <dialog class="wa-sheet" id="waChooserSheet" closedby="any" aria-labelledby="waChooserTitle">
     <div class="sheet-inner">
       <div class="sheet-handle" aria-hidden="true"></div>
@@ -1448,7 +1709,9 @@
 
       <form method="dialog" class="sheet-actions">
         <button class="sheet-choice" type="submit" value="com.whatsapp" autofocus>
-          <span class="sheet-icon" aria-hidden="true">💬</span>
+          <span class="sheet-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
           <span>
             <span class="sheet-choice-title">WhatsApp Personal (com.whatsapp)</span>
             <span class="sheet-choice-pkg">Android Intent দিয়ে ব্যক্তিগত WhatsApp-এ খুলুন</span>
@@ -1456,7 +1719,9 @@
         </button>
 
         <button class="sheet-choice business" type="submit" value="com.whatsapp.w4b">
-          <span class="sheet-icon" aria-hidden="true">💼</span>
+          <span class="sheet-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </span>
           <span>
             <span class="sheet-choice-title">WhatsApp Business (com.whatsapp.w4b)</span>
             <span class="sheet-choice-pkg">Android Intent দিয়ে WhatsApp Business-এ খুলুন</span>
@@ -1475,9 +1740,10 @@
   <script>
     (() => {
       const STORAGE_KEYS = {
-        messages: 'wa_adv_messages',
-        templates: 'wa_adv_templates',
+        vault: 'wa_adv_messages',
+        mentions: 'wa_adv_mentions',
         rules: 'wa_adv_rules',
+        templates: 'wa_adv_templates',
         theme: 'wa_adv_theme',
         customBg: 'wa_adv_custom_bg',
         waMode: 'wa_adv_target_mode'
@@ -1491,71 +1757,55 @@
       const MODE_LABELS = {
         personal: 'WhatsApp Personal (com.whatsapp)',
         business: 'WA Business (com.whatsapp.w4b)',
-        ask: 'প্রতিবার জিজ্ঞাসা করবে (Ask Every Time)'
+        ask: 'Ask Every Time'
       };
 
-      const DEFAULT_TEMPLATES = [
-        'আসসালামু আলাইকুম! আপনার সাথে একটু কথা বলতে চাই।',
-        'হ্যালো, আপনার প্রোডাক্ট/সার্ভিস সম্পর্কে বিস্তারিত জানতে পারি?',
-        'ধন্যবাদ! আমি কিছুক্ষণের মধ্যে আপনাকে আপডেট জানাচ্ছি।',
-        'Hello! Thank you for contacting us. How can we help you today?'
+      const DEFAULT_VAULT = [
+        { tag: 'Greeting', text: 'আসসালামু আলাইকুম! আপনার সাথে একটু কথা বলতে চাই।' },
+        { tag: 'Order', text: 'হ্যালো, আপনার প্রোডাক্ট/সার্ভিস সম্পর্কে বিস্তারিত জানতে পারি?' }
+      ];
+
+      const DEFAULT_RULES = [
+        { key: 'price', match: 'contains', reply: 'ধন্যবাদ! আমাদের প্রোডাক্টের দাম ও অফার সম্পর্কে বিস্তারিত পাঠিয়ে দিচ্ছি।' },
+        { key: 'location', match: 'contains', reply: 'আমাদের ঠিকানা: ঢাকা, বাংলাদেশ। ডেলিভারি সারা দেশে!' }
       ];
 
       const THEMES = [
         {
-          id: 'neon-green-dark',
-          name: 'ডার্ক নিয়ন গ্রিন',
-          base: '#070b0f',
-          gradient:
-            'radial-gradient(circle at 12% 8%, rgba(0, 230, 118, 0.22) 0%, transparent 42%),' +
-            'radial-gradient(circle at 88% 12%, rgba(255, 64, 129, 0.14) 0%, transparent 38%),' +
-            'radial-gradient(circle at 75% 88%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),' +
-            'linear-gradient(160deg, #05080b 0%, #091813 48%, #070c14 100%)',
-          accent: '#00e676',
-          themeColor: '#070b0f'
+          id: 'pink-peach',
+          name: 'Pink & Peach',
+          mode: 'light',
+          base: '#ffeef4',
+          gradient: 'linear-gradient(155deg, #ffeef4 0%, #ffdde9 35%, #ffe9d6 70%, #ffd9ea 100%)',
+          previewText: '#1b111c',
+          themeColor: '#ffeef4'
         },
         {
-          id: 'cyber-mix',
-          name: 'পিঙ্ক + গ্রিন ডার্ক',
-          base: '#0a0810',
-          gradient:
-            'radial-gradient(circle at 15% 10%, rgba(255, 64, 129, 0.22) 0%, transparent 42%),' +
-            'radial-gradient(circle at 85% 85%, rgba(0, 230, 118, 0.2) 0%, transparent 44%),' +
-            'linear-gradient(145deg, #0a0810 0%, #240b1e 50%, #082419 100%)',
-          accent: '#00e676',
-          themeColor: '#0a0810'
+          id: 'sunset-coral',
+          name: 'Sunset Coral',
+          mode: 'light',
+          base: '#fff0e6',
+          gradient: 'linear-gradient(155deg, #fff3e6 0%, #ffd9c7 45%, #ffd6e7 100%)',
+          previewText: '#231214',
+          themeColor: '#fff0e6'
         },
         {
-          id: 'emerald-glass',
-          name: 'এমেরাল্ড গ্লাস',
-          base: '#05110e',
-          gradient: 'linear-gradient(145deg, #05110e 0%, #083326 52%, #062129 100%)',
-          accent: '#2dd4bf',
-          themeColor: '#05110e'
+          id: 'lavender-blush',
+          name: 'Lavender Blush',
+          mode: 'light',
+          base: '#f6eeff',
+          gradient: 'linear-gradient(155deg, #f8f0ff 0%, #fce4ec 52%, #fff2d8 100%)',
+          previewText: '#1e1326',
+          themeColor: '#f6eeff'
         },
         {
-          id: 'pink-default',
-          name: 'নিয়ন পিঙ্ক ক্লাসিক',
-          base: '#2a0826',
-          gradient: 'linear-gradient(135deg, #881337 0%, #701a4e 52%, #1d0a2b 100%)',
-          accent: '#00e676',
-          themeColor: '#2a0826'
-        },
-        {
-          id: 'midnight-violet',
-          name: 'মিডনাইট ভায়োলেট',
-          base: '#0d091d',
-          gradient: 'linear-gradient(145deg, #0d091d 0%, #2e1065 55%, #0c2623 100%)',
-          accent: '#00e676',
-          themeColor: '#0d091d'
-        },
-        {
-          id: 'ocean-slate',
-          name: 'ওশান স্লেট',
-          base: '#07111a',
-          gradient: 'linear-gradient(145deg, #07111a 0%, #0f3a47 55%, #07291e 100%)',
-          accent: '#34d399',
-          themeColor: '#07111a'
+          id: 'dark-neon',
+          name: 'Dark Magenta',
+          mode: 'dark',
+          base: '#0f0a14',
+          gradient: 'linear-gradient(155deg, #0d0914 0%, #1d0e22 45%, #0c1f1a 100%)',
+          previewText: '#ffffff',
+          themeColor: '#0f0a14'
         }
       ];
 
@@ -1566,10 +1816,7 @@
       const backBtn = document.getElementById('backBtn');
       const toastEl = document.getElementById('toast');
       const offlinePill = document.getElementById('offlinePill');
-      const envBadge = document.getElementById('envBadge');
       const activeModeHint = document.getElementById('activeModeHint');
-      const heroRouteDot = document.getElementById('heroRouteDot');
-      const heroRouteText = document.getElementById('heroRouteText');
       const directRoutingPreview = document.getElementById('directRoutingPreview');
       const settingsRoutingInfo = document.getElementById('settingsRoutingInfo');
 
@@ -1588,14 +1835,11 @@
         return /Android/i.test(navigator.userAgent || '');
       }
 
-      envBadge.textContent = isAndroidDevice() ? 'Android Intent' : 'PC / Browser';
-      if (isAndroidDevice()) envBadge.classList.add('android');
-
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
       }
 
       function readStore(key, fallback) {
@@ -1651,7 +1895,7 @@
         return { waMeUrl, intentUrl };
       }
 
-      // Global Dual WhatsApp Mode State (persisted in localStorage)
+      // Dual WhatsApp Routing State (persisted in localStorage)
       function getWaMode() {
         const saved = localStorage.getItem(STORAGE_KEYS.waMode);
         return saved === 'personal' || saved === 'business' || saved === 'ask' ? saved : 'ask';
@@ -1667,57 +1911,47 @@
           btn.setAttribute('aria-checked', String(btn.dataset.waMode === valid));
         });
 
-        document.querySelectorAll('[data-wa-set]').forEach((btn) => {
-          const isActive = btn.dataset.waSet === valid;
-          btn.classList.toggle('secondary', !isActive);
-          btn.classList.toggle('business', isActive && valid === 'business');
-        });
-
-        heroRouteDot.className = `dot ${valid}`;
-        heroRouteText.textContent = MODE_LABELS[valid];
         activeModeHint.textContent = valid === 'personal'
-          ? 'টার্গেট: WhatsApp Personal'
+          ? 'Dual WA: WhatsApp'
           : valid === 'business'
-            ? 'টার্গেট: WA Business'
-            : 'টার্গেট: Ask Every Time';
+            ? 'Dual WA: WA Business'
+            : 'Dual WA: Ask Every Time';
 
         updateRoutingPreviews();
-        if (notify) showToast(`রাউটিং সেট: ${MODE_LABELS[valid]}`);
+        updateBackupStats();
+        if (notify) showToast(`রাউটিং: ${MODE_LABELS[valid]}`);
       }
 
       function updateRoutingPreviews() {
         const mode = getWaMode();
         const android = isAndroidDevice();
         const pkg = mode === 'business' ? PACKAGES.business : PACKAGES.personal;
-        const samplePhone = normalizePhone(
+        const phone = normalizePhone(
           document.getElementById('directCode').value,
           document.getElementById('directPhone').value
         ) || '8801XXXXXXXXX';
-        const sampleText = document.getElementById('directMsg').value || 'Hello';
-        const links = buildWaLinks({ phone: samplePhone, text: sampleText }, pkg);
+        const text = document.getElementById('directMsg').value || 'Hello';
+        const links = buildWaLinks({ phone, text }, pkg);
 
         directRoutingPreview.textContent = '';
         const strong = document.createElement('strong');
-        strong.textContent = android ? 'Android Intent রাউটিং: ' : 'PC/Browser Fallback: ';
+        strong.textContent = android ? 'Android Intent: ' : 'Browser Fallback: ';
         directRoutingPreview.appendChild(strong);
-        directRoutingPreview.appendChild(
-          document.createTextNode(
-            mode === 'ask'
-              ? 'Send চাপলে নিচ থেকে Personal (com.whatsapp) ও Business (com.whatsapp.w4b) বেছে নেওয়ার পপ-আপ আসবে।'
-              : android
-                ? links.intentUrl
-                : links.waMeUrl
-          )
-        );
+        directRoutingPreview.appendChild(document.createTextNode(
+          mode === 'ask'
+            ? 'Send চাপলে নিচ থেকে Personal (com.whatsapp) ও Business (com.whatsapp.w4b) পপ-আপ আসবে।'
+            : android
+              ? links.intentUrl
+              : links.waMeUrl
+        ));
 
         settingsRoutingInfo.textContent = '';
         const sStrong = document.createElement('strong');
-        sStrong.textContent = android ? 'ডিভাইস: Android (Direct Intent সক্রিয়) — ' : 'ডিভাইস: PC / সাধারণ ব্রাউজার (wa.me fallback) — ';
+        sStrong.textContent = android ? 'Android Intent সক্রিয় • ' : 'PC / Browser Fallback • ';
         settingsRoutingInfo.appendChild(sStrong);
-        settingsRoutingInfo.appendChild(document.createTextNode(`বর্তমান মোড: ${MODE_LABELS[mode]}`));
+        settingsRoutingInfo.appendChild(document.createTextNode(`মোড: ${MODE_LABELS[mode]}`));
       }
 
-      // Wire top toggle bar & keyboard arrow navigation
       const toggleButtons = Array.from(document.querySelectorAll('[data-wa-mode]'));
       toggleButtons.forEach((btn, idx) => {
         btn.addEventListener('click', () => setWaMode(btn.dataset.waMode, true));
@@ -1732,11 +1966,7 @@
         });
       });
 
-      document.querySelectorAll('[data-wa-set]').forEach((btn) => {
-        btn.addEventListener('click', () => setWaMode(btn.dataset.waSet, true));
-      });
-
-      // Top-layer dialog exit animation & closedby fallback (per Modern Web Guidance)
+      // Top-layer dialog animation & closedby fallback (per Modern Web Guidance)
       let supportsDisplayTransition;
       function canTransitionDisplay() {
         if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
@@ -1777,7 +2007,6 @@
         }
       }
 
-      // Light-dismiss fallback when <dialog closedby="any"> is unsupported
       if (!('closedBy' in HTMLDialogElement.prototype)) {
         const isOutside = (e, dialog) => {
           const r = dialog.getBoundingClientRect();
@@ -1803,7 +2032,7 @@
 
       waSheet.addEventListener('close', () => {
         const selectedPkg = waSheet.returnValue;
-        waSheet.returnValue = ''; // Prevent stale value leaking on Esc/light-dismiss
+        waSheet.returnValue = '';
         const payload = pendingPayload;
         pendingPayload = null;
         if (!payload || !selectedPkg) return;
@@ -1818,32 +2047,26 @@
           window.location.href = intentUrl;
         } else {
           window.open(waMeUrl, '_blank', 'noopener,noreferrer');
-          showToast(`PC Fallback: wa.me খোলা হয়েছে (${appLabel})`);
+          showToast(`PC Fallback: wa.me (${appLabel})`);
         }
       }
 
       function routeToWhatsApp(payload) {
         const mode = getWaMode();
-        if (mode === 'personal') {
-          launchWhatsApp(payload, PACKAGES.personal);
-          return;
-        }
-        if (mode === 'business') {
-          launchWhatsApp(payload, PACKAGES.business);
-          return;
-        }
-        // "Ask Every Time" -> open bottom sheet chooser
+        if (mode === 'personal') return launchWhatsApp(payload, PACKAGES.personal);
+        if (mode === 'business') return launchWhatsApp(payload, PACKAGES.business);
+
         pendingPayload = payload;
-        const previewParts = [];
-        if (payload.phone) previewParts.push(`নম্বর: +${payload.phone}`);
+        const parts = [];
+        if (payload.phone) parts.push(`+${payload.phone}`);
         if (payload.text) {
-          const shortMsg = payload.text.length > 72 ? `${payload.text.slice(0, 72)}...` : payload.text;
-          previewParts.push(`মেসেজ: "${shortMsg}"`);
+          const shortMsg = payload.text.length > 72 ? `${payload.text.slice(0, 72)}…` : payload.text;
+          parts.push(`"${shortMsg}"`);
         }
-        waChooserPreview.textContent = previewParts.join(' • ') || 'মেসেজ পাঠানোর জন্য অ্যাপ নির্বাচন করুন';
+        waChooserPreview.textContent = parts.join(' • ') || 'পাঠানোর জন্য WhatsApp অ্যাপ বেছে নিন';
         waChooserNote.textContent = isAndroidDevice()
-          ? 'Android Intent: intent://send?...#Intent;scheme=whatsapp;package=...;end'
-          : 'PC / ব্রাউজার মোড: fallback হিসেবে https://wa.me/ লিংক ওপেন হবে';
+          ? 'Android Intent দিয়ে সরাসরি নির্বাচিত অ্যাপে ওপেন হবে'
+          : 'PC / ব্রাউজার fallback: https://wa.me/ ওপেন হবে';
         waSheet.returnValue = '';
         waSheet.showModal();
       }
@@ -1872,6 +2095,7 @@
         toolHeader.classList.toggle('visible', !isHome);
         toolHeaderTitle.textContent = isHome ? '' : (title || '');
         toolHeaderSub.textContent = isHome ? '' : (sub || '');
+        if (name === 'backup') updateBackupStats();
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
@@ -1879,23 +2103,24 @@
         btn.addEventListener('click', () => openView(btn.dataset.open, btn.dataset.title, btn.dataset.sub));
       });
       backBtn.addEventListener('click', () => openView('home'));
+      document.getElementById('openThemesBtn').addEventListener('click', () => {
+        openView('themes', 'Themes', 'Customize app appearance & colors');
+      });
 
-      // Message List / Quick Templates sub-tabs
-      document.querySelectorAll('[data-tab]').forEach((tab) => {
+      // 1. Direct Chat & QR Tabs
+      document.querySelectorAll('[data-direct-tab]').forEach((tab) => {
         tab.addEventListener('click', () => {
-          const name = tab.dataset.tab;
-          document.querySelectorAll('[data-tab]').forEach((t) => {
-            const active = t.dataset.tab === name;
+          const target = tab.dataset.directTab;
+          document.querySelectorAll('[data-direct-tab]').forEach((t) => {
+            const active = t.dataset.directTab === target;
             t.classList.toggle('active', active);
             t.setAttribute('aria-selected', String(active));
           });
-          document.querySelectorAll('.tab-pane').forEach((pane) => {
-            pane.classList.toggle('active', pane.id === `pane-${name}`);
-          });
+          document.getElementById('direct-pane-chat').classList.toggle('active', target === 'chat');
+          document.getElementById('direct-pane-qr').classList.toggle('active', target === 'qr');
         });
       });
 
-      // Direct Chat
       document.getElementById('directCode').addEventListener('change', updateRoutingPreviews);
       document.getElementById('directPhone').addEventListener('input', updateRoutingPreviews);
       document.getElementById('directMsg').addEventListener('input', updateRoutingPreviews);
@@ -1915,110 +2140,17 @@
           document.getElementById('directPhone').value
         );
         if (!phone) return showToast('সঠিক মোবাইল নম্বর দিন');
-        const { waMeUrl } = buildWaLinks({ phone, text: document.getElementById('directMsg').value.trim() });
-        copyText(waMeUrl);
+        copyText(buildWaLinks({ phone, text: document.getElementById('directMsg').value.trim() }).waMeUrl);
       });
 
-      // Bulk & Business Queue
-      let bulkQueue = [];
-      let bulkMessage = '';
-
-      function renderBulkQueue() {
-        const list = document.getElementById('bulkQueueList');
-        const badge = document.getElementById('bulkProgressBadge');
-        const sentCount = bulkQueue.filter((i) => i.sent).length;
-        badge.textContent = `${sentCount} / ${bulkQueue.length} সম্পন্ন`;
-        list.textContent = '';
-
-        if (!bulkQueue.length) {
-          const p = document.createElement('p');
-          p.className = 'empty-note';
-          p.textContent = 'এখনো কোনো কিউ তৈরি হয়নি। উপরে নম্বর লিখে "কিউ তৈরি করুন" চাপুন।';
-          list.appendChild(p);
-          return;
-        }
-
-        bulkQueue.forEach((item, idx) => {
-          const row = document.createElement('div');
-          row.className = `queue-item${item.sent ? ' sent' : ''}`;
-
-          const info = document.createElement('div');
-          const num = document.createElement('div');
-          num.className = 'queue-num';
-          num.textContent = `+${item.phone}`;
-          const meta = document.createElement('div');
-          meta.className = 'queue-meta';
-          meta.textContent = item.sent ? 'পাঠানো হয়েছে ✓' : `ক্রম #${idx + 1} • অপেক্ষমাণ`;
-          info.append(num, meta);
-
-          const sendBtn = document.createElement('button');
-          sendBtn.type = 'button';
-          sendBtn.className = `btn btn-sm${item.sent ? ' secondary' : ''}`;
-          sendBtn.textContent = item.sent ? 'আবার পাঠান' : 'Send';
-          sendBtn.addEventListener('click', () => {
-            item.sent = true;
-            renderBulkQueue();
-            routeToWhatsApp({ phone: item.phone, text: bulkMessage });
-          });
-
-          row.append(info, sendBtn);
-          list.appendChild(row);
-        });
-      }
-
-      document.getElementById('buildQueueBtn').addEventListener('click', () => {
-        const code = document.getElementById('bulkCode').value;
-        const raw = document.getElementById('bulkNumbers').value;
-        bulkMessage = document.getElementById('bulkMsg').value.trim();
-        const tokens = raw.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
-        const seen = new Set();
-        bulkQueue = [];
-        tokens.forEach((tok) => {
-          const normalized = normalizePhone(code, tok);
-          if (normalized && normalized.length >= 9 && !seen.has(normalized)) {
-            seen.add(normalized);
-            bulkQueue.push({ phone: normalized, sent: false });
-          }
-        });
-        renderBulkQueue();
-        if (!bulkQueue.length) {
-          showToast('সঠিক মোবাইল নম্বর পাওয়া যায়নি');
-        } else {
-          showToast(`${bulkQueue.length}টি নম্বরের কিউ তৈরি হয়েছে`);
-        }
-      });
-
-      document.getElementById('sendNextBtn').addEventListener('click', () => {
-        const next = bulkQueue.find((i) => !i.sent);
-        if (!next) {
-          showToast(bulkQueue.length ? 'সব নম্বরে পাঠানো সম্পন্ন!' : 'আগে কিউ তৈরি করুন');
-          return;
-        }
-        next.sent = true;
-        renderBulkQueue();
-        routeToWhatsApp({ phone: next.phone, text: bulkMessage });
-      });
-
-      document.getElementById('clearQueueBtn').addEventListener('click', () => {
-        bulkQueue = [];
-        document.getElementById('bulkNumbers').value = '';
-        renderBulkQueue();
-        showToast('কিউ ক্লিয়ার হয়েছে');
-      });
-      renderBulkQueue();
-
-      // QR Code Generator
-      let latestQrPayload = null;
       document.getElementById('qrGenBtn').addEventListener('click', () => {
         const phone = normalizePhone(
-          document.getElementById('qrCode').value,
-          document.getElementById('qrPhone').value
+          document.getElementById('directCode').value,
+          document.getElementById('directPhone').value
         );
         if (!phone) return showToast('সঠিক মোবাইল নম্বর দিন');
-        const text = document.getElementById('qrMsg').value.trim();
+        const text = document.getElementById('directMsg').value.trim();
         const { waMeUrl } = buildWaLinks({ phone, text });
-        latestQrPayload = { phone, text, waMeUrl };
-
         const wrap = document.getElementById('qrWrap');
         const img = document.getElementById('qrImg');
         const link = document.getElementById('qrLink');
@@ -2026,255 +2158,512 @@
         wrap.classList.add('visible');
         link.href = waMeUrl;
         link.textContent = waMeUrl;
-
         if (!navigator.onLine) {
           img.removeAttribute('src');
-          status.textContent = 'অফলাইনে QR ছবি লোড হয় না, তবে লিংক কপি বা সরাসরি Send করতে পারবেন।';
+          status.textContent = 'অফলাইনে QR ছবি লোড হয় না, তবে লিংক কপি বা Open করতে পারবেন।';
           return;
         }
         status.textContent = '';
-        img.onerror = () => {
-          status.textContent = 'QR ছবি লোড করা যায়নি। ইন্টারনেট সংযোগ চেক করুন।';
-        };
+        img.onerror = () => { status.textContent = 'QR লোড হয়নি। ইন্টারনেট সংযোগ চেক করুন।'; };
         img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(waMeUrl)}`;
       });
 
       document.getElementById('qrSendBtn').addEventListener('click', () => {
         const phone = normalizePhone(
-          document.getElementById('qrCode').value,
-          document.getElementById('qrPhone').value
+          document.getElementById('directCode').value,
+          document.getElementById('directPhone').value
         );
-        const text = document.getElementById('qrMsg').value.trim();
-        const payload = phone ? { phone, text } : latestQrPayload;
-        if (!payload || !payload.phone) return showToast('সঠিক মোবাইল নম্বর দিন');
-        routeToWhatsApp({ phone: payload.phone, text: payload.text });
+        if (!phone) return showToast('সঠিক মোবাইল নম্বর দিন');
+        routeToWhatsApp({ phone, text: document.getElementById('directMsg').value.trim() });
       });
 
       document.getElementById('qrCopyBtn').addEventListener('click', () => {
         const phone = normalizePhone(
-          document.getElementById('qrCode').value,
-          document.getElementById('qrPhone').value
+          document.getElementById('directCode').value,
+          document.getElementById('directPhone').value
         );
-        const text = document.getElementById('qrMsg').value.trim();
-        const url = phone ? buildWaLinks({ phone, text }).waMeUrl : (latestQrPayload && latestQrPayload.waMeUrl);
-        if (!url) return showToast('আগে নম্বর দিয়ে লিংক তৈরি করুন');
-        copyText(url);
+        if (!phone) return showToast('আগে নম্বর দিন');
+        copyText(buildWaLinks({ phone, text: document.getElementById('directMsg').value.trim() }).waMeUrl);
       });
 
-      // Saved Text List Renderer (all Send buttons respect global Dual WA toggle)
-      function renderTextList(containerId, items, onDelete, allowUseInDirect = true) {
-        const container = document.getElementById(containerId);
-        container.textContent = '';
-        if (!items.length) {
-          const p = document.createElement('p');
-          p.className = 'empty-note';
-          p.textContent = 'এখনো কিছু সংরক্ষণ করা হয়নি।';
-          container.appendChild(p);
+      // 2. Auto Reply (Rules + Live Tester)
+      function normalizeRules(arr) {
+        if (!Array.isArray(arr)) return DEFAULT_RULES.slice();
+        return arr
+          .filter((r) => r && typeof r.key === 'string' && typeof r.reply === 'string')
+          .map((r) => ({ key: r.key, match: r.match === 'exact' ? 'exact' : 'contains', reply: r.reply }));
+      }
+      let rules = normalizeRules(readStore(STORAGE_KEYS.rules, DEFAULT_RULES.slice()));
+      let matchedReplyText = '';
+
+      function runLiveTester() {
+        const input = (document.getElementById('testerInput').value || '').trim().toLowerCase();
+        const resultEl = document.getElementById('testerResult');
+        const actions = document.getElementById('testerActions');
+        resultEl.textContent = '';
+
+        if (!input) {
+          matchedReplyText = '';
+          actions.style.display = 'none';
+          resultEl.textContent = 'ইনকামিং মেসেজ লিখলে এখানে ম্যাচ করা উত্তর দেখাবে।';
           return;
         }
 
-        items.forEach((text, index) => {
-          const card = document.createElement('div');
-          card.className = 'saved-item';
+        const hit = rules.find((r) => {
+          const k = r.key.trim().toLowerCase();
+          if (!k) return false;
+          return r.match === 'exact' ? input === k : input.includes(k);
+        });
 
-          const body = document.createElement('p');
-          body.className = 'saved-item-text';
-          body.textContent = text;
+        if (hit) {
+          matchedReplyText = hit.reply;
+          const strong = document.createElement('strong');
+          strong.textContent = `Matched "${hit.key}" (${hit.match}): `;
+          resultEl.append(strong, document.createTextNode(hit.reply));
+          actions.style.display = 'flex';
+        } else {
+          matchedReplyText = '';
+          actions.style.display = 'none';
+          resultEl.textContent = 'কোনো কীওয়ার্ড রুল ম্যাচ করেনি।';
+        }
+      }
 
-          const row = document.createElement('div');
-          row.className = 'btn-row';
+      function syncRules() {
+        writeStore(STORAGE_KEYS.rules, rules);
+        const list = document.getElementById('ruleList');
+        list.textContent = '';
+        if (!rules.length) {
+          const p = document.createElement('p');
+          p.className = 'empty-note';
+          p.textContent = 'কোনো Auto Reply রুল নেই।';
+          list.appendChild(p);
+        } else {
+          rules.forEach((rule, idx) => {
+            const card = document.createElement('div');
+            card.className = 'saved-item';
 
-          const sendBtn = document.createElement('button');
-          sendBtn.className = 'btn btn-sm';
-          sendBtn.type = 'button';
-          sendBtn.textContent = 'পাঠান';
-          sendBtn.addEventListener('click', () => routeToWhatsApp({ text }));
+            const head = document.createElement('div');
+            head.className = 'saved-item-head';
+            const tag = document.createElement('span');
+            tag.className = 'tag-pill';
+            tag.textContent = `${rule.key} • ${rule.match}`;
+            head.appendChild(tag);
 
-          const copyBtn = document.createElement('button');
-          copyBtn.className = 'btn secondary btn-sm';
-          copyBtn.type = 'button';
-          copyBtn.textContent = 'কপি';
-          copyBtn.addEventListener('click', () => copyText(text));
+            const body = document.createElement('p');
+            body.className = 'saved-item-text';
+            body.textContent = rule.reply;
 
-          row.append(sendBtn, copyBtn);
+            const row = document.createElement('div');
+            row.className = 'btn-row';
+            const sendBtn = document.createElement('button');
+            sendBtn.type = 'button';
+            sendBtn.className = 'btn green btn-sm';
+            sendBtn.textContent = 'Send';
+            sendBtn.addEventListener('click', () => routeToWhatsApp({ text: rule.reply }));
 
-          if (allowUseInDirect) {
-            const useBtn = document.createElement('button');
-            useBtn.className = 'btn secondary btn-sm';
-            useBtn.type = 'button';
-            useBtn.textContent = 'চ্যাটে বসান';
-            useBtn.addEventListener('click', () => {
-              document.getElementById('directMsg').value = text;
-              openView('direct', 'ডাইরেক্ট চ্যাট', 'নম্বর সেভ না করেই সরাসরি WhatsApp-এ পাঠান');
-              updateRoutingPreviews();
-              showToast('ডাইরেক্ট চ্যাটে মেসেজ বসানো হয়েছে');
-            });
-            row.appendChild(useBtn);
-          }
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn secondary btn-sm';
+            copyBtn.textContent = 'Copy';
+            copyBtn.addEventListener('click', () => copyText(rule.reply));
 
-          if (onDelete) {
             const delBtn = document.createElement('button');
-            delBtn.className = 'btn danger btn-sm';
             delBtn.type = 'button';
-            delBtn.textContent = 'মুছুন';
-            delBtn.addEventListener('click', () => onDelete(index));
-            row.appendChild(delBtn);
-          }
+            delBtn.className = 'btn danger btn-sm';
+            delBtn.textContent = 'Delete';
+            delBtn.addEventListener('click', () => {
+              rules.splice(idx, 1);
+              syncRules();
+              showToast('রুল মুছে ফেলা হয়েছে');
+            });
 
-          card.append(body, row);
-          container.appendChild(card);
-        });
+            row.append(sendBtn, copyBtn, delBtn);
+            card.append(head, body, row);
+            list.appendChild(card);
+          });
+        }
+        runLiveTester();
+        updateBackupStats();
       }
 
-      // Saved Messages
-      let savedMessages = readStore(STORAGE_KEYS.messages, []);
-      function syncMessages() {
-        writeStore(STORAGE_KEYS.messages, savedMessages);
-        renderTextList('msgList', savedMessages, (idx) => {
-          savedMessages.splice(idx, 1);
-          syncMessages();
-          showToast('মুছে ফেলা হয়েছে');
-        });
-      }
-      document.getElementById('addMsgBtn').addEventListener('click', () => {
-        const input = document.getElementById('newMsgInput');
-        const val = input.value.trim();
-        if (!val) return showToast('মেসেজ লিখুন');
-        savedMessages.unshift(val);
-        input.value = '';
-        syncMessages();
-        showToast('মেসেজ সেভ হয়েছে');
+      document.getElementById('testerInput').addEventListener('input', runLiveTester);
+      document.getElementById('testerSendBtn').addEventListener('click', () => {
+        if (matchedReplyText) routeToWhatsApp({ text: matchedReplyText });
       });
-      syncMessages();
+      document.getElementById('testerCopyBtn').addEventListener('click', () => {
+        if (matchedReplyText) copyText(matchedReplyText);
+      });
+      document.getElementById('addRuleBtn').addEventListener('click', () => {
+        const keyInput = document.getElementById('ruleKeyInput');
+        const replyInput = document.getElementById('ruleReplyInput');
+        const match = document.getElementById('ruleMatchSelect').value;
+        const key = keyInput.value.trim();
+        const reply = replyInput.value.trim();
+        if (!key || !reply) return showToast('Keyword এবং Reply উভয়ই দিন');
+        rules.unshift({ key, match, reply });
+        keyInput.value = '';
+        replyInput.value = '';
+        syncRules();
+        showToast('Auto Reply রুল সেভ হয়েছে');
+      });
 
-      // Quick Templates (shared across Message List, Bulk & Business Tools, and Direct Chat chips)
-      let savedTemplates = readStore(STORAGE_KEYS.templates, DEFAULT_TEMPLATES.slice());
-      function renderTemplateChips() {
+      // 3. Message Vault (backward-compatible with string arrays)
+      function normalizeVault(arr) {
+        if (!Array.isArray(arr)) return DEFAULT_VAULT.slice();
+        return arr
+          .map((item) => {
+            if (typeof item === 'string') return { tag: 'Note', text: item };
+            if (item && typeof item.text === 'string') return { tag: item.tag || 'Note', text: item.text };
+            return null;
+          })
+          .filter(Boolean);
+      }
+      let vaultNotes = normalizeVault(readStore(STORAGE_KEYS.vault, DEFAULT_VAULT.slice()));
+
+      function renderVaultChips() {
         const wrap = document.getElementById('directTplChips');
         wrap.textContent = '';
-        savedTemplates.slice(0, 4).forEach((tpl) => {
+        vaultNotes.slice(0, 4).forEach((note) => {
           const chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'chip';
-          chip.textContent = tpl.length > 28 ? `${tpl.slice(0, 28)}…` : tpl;
-          chip.title = tpl;
+          const label = note.tag && note.tag !== 'Note' ? note.tag : note.text;
+          chip.textContent = label.length > 26 ? `${label.slice(0, 26)}…` : label;
           chip.addEventListener('click', () => {
-            document.getElementById('directMsg').value = tpl;
+            document.getElementById('directMsg').value = note.text;
             updateRoutingPreviews();
-            showToast('টেমপ্লেট বসানো হয়েছে');
+            showToast('Vault নোট বসানো হয়েছে');
           });
           wrap.appendChild(chip);
         });
       }
 
-      function syncTemplates() {
-        writeStore(STORAGE_KEYS.templates, savedTemplates);
-        renderTextList('tplList', savedTemplates, (idx) => {
-          savedTemplates.splice(idx, 1);
-          syncTemplates();
-          showToast('টেমপ্লেট মুছে ফেলা হয়েছে');
-        });
-        renderTextList('bulkTplList', savedTemplates, null, false);
-        renderTemplateChips();
-      }
-      document.getElementById('addTplBtn').addEventListener('click', () => {
-        const input = document.getElementById('newTplInput');
-        const val = input.value.trim();
-        if (!val) return showToast('টেমপ্লেট লিখুন');
-        savedTemplates.unshift(val);
-        input.value = '';
-        syncTemplates();
-        showToast('টেমপ্লেট যোগ হয়েছে');
-      });
-      syncTemplates();
-
-      // Reply Rules
-      let savedRules = readStore(STORAGE_KEYS.rules, []);
-      function syncRules() {
-        writeStore(STORAGE_KEYS.rules, savedRules);
-        const query = (document.getElementById('ruleSearchInput').value || '').trim().toLowerCase();
-        const container = document.getElementById('ruleList');
-        container.textContent = '';
-
-        const filtered = savedRules
-          .map((rule, idx) => ({ rule, idx }))
-          .filter(({ rule }) =>
-            !query ||
-            rule.key.toLowerCase().includes(query) ||
-            rule.reply.toLowerCase().includes(query)
+      function syncVault() {
+        writeStore(STORAGE_KEYS.vault, vaultNotes);
+        const q = (document.getElementById('vaultSearchInput').value || '').trim().toLowerCase();
+        const list = document.getElementById('vaultList');
+        list.textContent = '';
+        const filtered = vaultNotes
+          .map((note, idx) => ({ note, idx }))
+          .filter(({ note }) =>
+            !q || note.tag.toLowerCase().includes(q) || note.text.toLowerCase().includes(q)
           );
 
         if (!filtered.length) {
           const p = document.createElement('p');
           p.className = 'empty-note';
-          p.textContent = savedRules.length ? 'কোনো মিল পাওয়া যায়নি।' : 'এখনো কোনো রিপ্লাই রুল নেই।';
-          container.appendChild(p);
-          return;
-        }
+          p.textContent = vaultNotes.length ? 'কোনো নোট পাওয়া যায়নি।' : 'Vault এখনো খালি।';
+          list.appendChild(p);
+        } else {
+          filtered.forEach(({ note, idx }) => {
+            const card = document.createElement('div');
+            card.className = 'saved-item';
 
-        filtered.forEach(({ rule, idx }) => {
-          const card = document.createElement('div');
-          card.className = 'saved-item';
+            const head = document.createElement('div');
+            head.className = 'saved-item-head';
+            const tag = document.createElement('span');
+            tag.className = 'tag-pill';
+            tag.textContent = note.tag || 'Note';
+            head.appendChild(tag);
 
-          const badge = document.createElement('span');
-          badge.className = 'rule-keyword';
-          badge.textContent = `কীওয়ার্ড: ${rule.key}`;
+            const body = document.createElement('p');
+            body.className = 'saved-item-text';
+            body.textContent = note.text;
 
-          const body = document.createElement('p');
-          body.className = 'saved-item-text';
-          body.textContent = rule.reply;
+            const row = document.createElement('div');
+            row.className = 'btn-row';
+            const sendBtn = document.createElement('button');
+            sendBtn.type = 'button';
+            sendBtn.className = 'btn green btn-sm';
+            sendBtn.textContent = 'Send';
+            sendBtn.addEventListener('click', () => routeToWhatsApp({ text: note.text }));
 
-          const row = document.createElement('div');
-          row.className = 'btn-row';
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn secondary btn-sm';
+            copyBtn.textContent = 'Copy';
+            copyBtn.addEventListener('click', () => copyText(note.text));
 
-          const sendBtn = document.createElement('button');
-          sendBtn.className = 'btn btn-sm';
-          sendBtn.type = 'button';
-          sendBtn.textContent = 'পাঠান';
-          sendBtn.addEventListener('click', () => routeToWhatsApp({ text: rule.reply }));
+            const draftBtn = document.createElement('button');
+            draftBtn.type = 'button';
+            draftBtn.className = 'btn secondary btn-sm';
+            draftBtn.textContent = 'Preview';
+            draftBtn.addEventListener('click', () => {
+              document.getElementById('previewDraftInput').value = note.text;
+              updateDraftPreview();
+              openView('preview', 'WA Web & Draft Preview', 'Quick-connect + live chat bubble preview');
+            });
 
-          const copyBtn = document.createElement('button');
-          copyBtn.className = 'btn secondary btn-sm';
-          copyBtn.type = 'button';
-          copyBtn.textContent = 'উত্তর কপি';
-          copyBtn.addEventListener('click', () => copyText(rule.reply));
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn danger btn-sm';
+            delBtn.textContent = 'Delete';
+            delBtn.addEventListener('click', () => {
+              vaultNotes.splice(idx, 1);
+              syncVault();
+              showToast('নোট মুছে ফেলা হয়েছে');
+            });
 
-          const delBtn = document.createElement('button');
-          delBtn.className = 'btn danger btn-sm';
-          delBtn.type = 'button';
-          delBtn.textContent = 'মুছুন';
-          delBtn.addEventListener('click', () => {
-            savedRules.splice(idx, 1);
-            syncRules();
-            showToast('রুল মুছে ফেলা হয়েছে');
+            row.append(sendBtn, copyBtn, draftBtn, delBtn);
+            card.append(head, body, row);
+            list.appendChild(card);
           });
-
-          row.append(sendBtn, copyBtn, delBtn);
-          card.append(badge, body, row);
-          container.appendChild(card);
-        });
+        }
+        renderVaultChips();
+        updateBackupStats();
       }
 
-      document.getElementById('addRuleBtn').addEventListener('click', () => {
-        const keyInput = document.getElementById('ruleKeyInput');
-        const replyInput = document.getElementById('ruleReplyInput');
-        const key = keyInput.value.trim();
-        const reply = replyInput.value.trim();
-        if (!key || !reply) return showToast('কীওয়ার্ড ও উত্তর উভয়ই দিন');
-        savedRules.unshift({ key, reply });
-        keyInput.value = '';
-        replyInput.value = '';
-        syncRules();
-        showToast('রুল সেভ হয়েছে');
+      document.getElementById('vaultSearchInput').addEventListener('input', syncVault);
+      document.getElementById('addVaultBtn').addEventListener('click', () => {
+        const tagInput = document.getElementById('vaultTagInput');
+        const textInput = document.getElementById('vaultTextInput');
+        const text = textInput.value.trim();
+        if (!text) return showToast('মেসেজ বা নোট লিখুন');
+        vaultNotes.unshift({ tag: tagInput.value.trim() || 'Note', text });
+        tagInput.value = '';
+        textInput.value = '';
+        syncVault();
+        showToast('Vault-এ সেভ হয়েছে');
       });
-      document.getElementById('ruleSearchInput').addEventListener('input', syncRules);
-      syncRules();
+
+      // 4. Auto Mention List
+      let mentionItems = Array.isArray(readStore(STORAGE_KEYS.mentions, []))
+        ? readStore(STORAGE_KEYS.mentions, []).filter((x) => typeof x === 'string')
+        : [];
+
+      function syncMentions() {
+        writeStore(STORAGE_KEYS.mentions, mentionItems);
+        const list = document.getElementById('mentionList');
+        list.textContent = '';
+        if (!mentionItems.length) {
+          const p = document.createElement('p');
+          p.className = 'empty-note';
+          p.textContent = 'এখনো কোনো মেনশন বা মেসেজ লিস্ট নেই।';
+          list.appendChild(p);
+        } else {
+          mentionItems.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'saved-item';
+
+            const head = document.createElement('div');
+            head.className = 'saved-item-head';
+            const tag = document.createElement('span');
+            tag.className = 'tag-pill';
+            tag.textContent = `#${idx + 1}`;
+            head.appendChild(tag);
+
+            const body = document.createElement('p');
+            body.className = 'saved-item-text';
+            body.textContent = item;
+
+            const row = document.createElement('div');
+            row.className = 'btn-row';
+
+            const sendBtn = document.createElement('button');
+            sendBtn.type = 'button';
+            sendBtn.className = 'btn green btn-sm';
+            sendBtn.textContent = 'Send';
+            sendBtn.addEventListener('click', () => routeToWhatsApp({ text: item }));
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn secondary btn-sm';
+            copyBtn.textContent = 'Copy';
+            copyBtn.addEventListener('click', () => copyText(item));
+
+            if (idx > 0) {
+              const upBtn = document.createElement('button');
+              upBtn.type = 'button';
+              upBtn.className = 'btn secondary btn-sm';
+              upBtn.textContent = '↑';
+              upBtn.setAttribute('aria-label', 'উপরে নিন');
+              upBtn.addEventListener('click', () => {
+                [mentionItems[idx - 1], mentionItems[idx]] = [mentionItems[idx], mentionItems[idx - 1]];
+                syncMentions();
+              });
+              row.appendChild(upBtn);
+            }
+
+            if (idx < mentionItems.length - 1) {
+              const downBtn = document.createElement('button');
+              downBtn.type = 'button';
+              downBtn.className = 'btn secondary btn-sm';
+              downBtn.textContent = '↓';
+              downBtn.setAttribute('aria-label', 'নিচে নিন');
+              downBtn.addEventListener('click', () => {
+                [mentionItems[idx + 1], mentionItems[idx]] = [mentionItems[idx], mentionItems[idx + 1]];
+                syncMentions();
+              });
+              row.appendChild(downBtn);
+            }
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn danger btn-sm';
+            delBtn.textContent = 'Delete';
+            delBtn.addEventListener('click', () => {
+              mentionItems.splice(idx, 1);
+              syncMentions();
+              showToast('মুছে ফেলা হয়েছে');
+            });
+
+            row.append(sendBtn, copyBtn, delBtn);
+            card.append(head, body, row);
+            list.appendChild(card);
+          });
+        }
+        updateBackupStats();
+      }
+
+      document.getElementById('addMentionBtn').addEventListener('click', () => {
+        const namesRaw = document.getElementById('mentionNamesInput').value;
+        const msg = document.getElementById('mentionMsgInput').value.trim();
+        const names = namesRaw.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+        if (!names.length && !msg) return showToast('নাম বা মেসেজ লিখুন');
+        const prefix = names.join(' ');
+        const combined = prefix && msg ? `${prefix}\n${msg}` : (prefix || msg);
+        mentionItems.unshift(combined);
+        document.getElementById('mentionNamesInput').value = '';
+        document.getElementById('mentionMsgInput').value = '';
+        syncMentions();
+        showToast('লিস্টে যোগ করা হয়েছে');
+      });
+
+      document.getElementById('copyAllMentionsBtn').addEventListener('click', () => {
+        if (!mentionItems.length) return showToast('কপি করার মতো কিছু নেই');
+        copyText(mentionItems.join('\n\n'));
+      });
+
+      // 5. WA Web & Live Draft Preview
+      function updateDraftPreview() {
+        const name = (document.getElementById('previewNameInput').value || 'Customer').trim() || 'Customer';
+        const draft = document.getElementById('previewDraftInput').value || 'আপনার ড্রাফট মেসেজ এখানে দেখাবে...';
+        const side = document.getElementById('previewSideSelect').value;
+        document.getElementById('previewHeaderName').textContent = name;
+        document.getElementById('previewAvatar').textContent = name.charAt(0).toUpperCase();
+        document.getElementById('previewBubbleText').textContent = draft;
+        const bubble = document.getElementById('previewBubble');
+        bubble.classList.toggle('out', side === 'out');
+        bubble.classList.toggle('in', side === 'in');
+        document.getElementById('previewTicks').style.display = side === 'out' ? 'inline' : 'none';
+        const now = new Date();
+        document.getElementById('previewTime').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+      ['previewNameInput', 'previewDraftInput', 'previewSideSelect'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateDraftPreview);
+        document.getElementById(id).addEventListener('change', updateDraftPreview);
+      });
+      document.getElementById('previewSendBtn').addEventListener('click', () => {
+        const phone = (document.getElementById('previewPhoneInput').value || '').replace(/\D/g, '');
+        const text = document.getElementById('previewDraftInput').value.trim();
+        if (!phone && !text) return showToast('নম্বর বা ড্রাফট মেসেজ দিন');
+        routeToWhatsApp({ phone, text });
+      });
+      document.getElementById('previewCopyBtn').addEventListener('click', () => {
+        const text = document.getElementById('previewDraftInput').value.trim();
+        if (!text) return showToast('কপি করার জন্য মেসেজ লিখুন');
+        copyText(text);
+      });
+
+      // 6. Backup & Restore
+      function updateBackupStats() {
+        document.getElementById('statRules').textContent = String(rules.length);
+        document.getElementById('statVault').textContent = String(vaultNotes.length);
+        document.getElementById('statMentions').textContent = String(mentionItems.length);
+        const m = getWaMode();
+        document.getElementById('statMode').textContent = m === 'personal' ? 'WA' : m === 'business' ? 'BIZ' : 'ASK';
+      }
+
+      function buildBackupPayload() {
+        return JSON.stringify({
+          app: 'WA-Advance',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          waMode: getWaMode(),
+          theme: localStorage.getItem(STORAGE_KEYS.theme) || THEMES[0].id,
+          rules,
+          vault: vaultNotes,
+          mentions: mentionItems
+        }, null, 2);
+      }
+
+      function applyBackupObject(data) {
+        if (!data || typeof data !== 'object') {
+          throw new Error('Invalid JSON structure');
+        }
+        if (Array.isArray(data.rules)) rules = normalizeRules(data.rules);
+        if (Array.isArray(data.vault)) vaultNotes = normalizeVault(data.vault);
+        if (Array.isArray(data.mentions)) mentionItems = data.mentions.filter((x) => typeof x === 'string');
+        if (data.waMode === 'personal' || data.waMode === 'business' || data.waMode === 'ask') {
+          setWaMode(data.waMode, false);
+        }
+        if (typeof data.theme === 'string') applyTheme(data.theme);
+        syncRules();
+        syncVault();
+        syncMentions();
+        showToast('ব্যাকআপ সফলভাবে Restore হয়েছে');
+      }
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const json = buildBackupPayload();
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `wa-advance-backup-${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('JSON ব্যাকআপ ডাউনলোড হয়েছে');
+      });
+
+      document.getElementById('copyJsonBtn').addEventListener('click', () => copyText(buildBackupPayload()));
+
+      const restoreFileInput = document.getElementById('restoreFileInput');
+      document.getElementById('restoreFileBtn').addEventListener('click', () => restoreFileInput.click());
+      restoreFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            applyBackupObject(JSON.parse(String(reader.result)));
+          } catch {
+            showToast('সঠিক JSON ব্যাকআপ ফাইল নয়');
+          }
+        };
+        reader.readAsText(file);
+        restoreFileInput.value = '';
+      });
+
+      document.getElementById('restorePasteBtn').addEventListener('click', () => {
+        const raw = document.getElementById('restoreJsonInput').value.trim();
+        if (!raw) return showToast('JSON টেক্সট পেস্ট করুন');
+        try {
+          applyBackupObject(JSON.parse(raw));
+          document.getElementById('restoreJsonInput').value = '';
+        } catch {
+          showToast('JSON ফরম্যাট সঠিক নয়');
+        }
+      });
+
+      document.getElementById('checkUpdateBtn').addEventListener('click', async () => {
+        if (!swRegistration) return showToast('Service Worker সক্রিয় হচ্ছে...');
+        try {
+          await swRegistration.update();
+          showToast('লেটেস্ট আপডেট চেক সম্পন্ন');
+        } catch {
+          showToast('অফলাইনে আপডেট চেক করা যায়নি');
+        }
+      });
 
       // Themes
       function applyTheme(themeId) {
         const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
+        document.body.dataset.themeMode = theme.mode;
         document.documentElement.style.setProperty('--bg-base', theme.base);
-        document.documentElement.style.setProperty('--accent', theme.accent);
         themeColorMeta.setAttribute('content', theme.themeColor);
         const customBg = localStorage.getItem(STORAGE_KEYS.customBg);
         document.body.style.backgroundImage = customBg ? `url("${customBg}")` : theme.gradient;
@@ -2289,11 +2678,12 @@
       const themeGrid = document.getElementById('themeGrid');
       THEMES.forEach((theme) => {
         const btn = document.createElement('button');
-        btn.className = 'theme-card';
         btn.type = 'button';
+        btn.className = 'theme-card';
         btn.dataset.themeId = theme.id;
         btn.textContent = theme.name;
         btn.style.background = theme.gradient;
+        btn.style.color = theme.previewText;
         btn.addEventListener('click', () => {
           localStorage.removeItem(STORAGE_KEYS.customBg);
           applyTheme(theme.id);
@@ -2307,9 +2697,7 @@
       bgFileInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        if (file.size > 1.5 * 1024 * 1024) {
-          return showToast('ছবি ১.৫ MB-এর কম হতে হবে');
-        }
+        if (file.size > 1.5 * 1024 * 1024) return showToast('ছবি ১.৫ MB-এর কম হতে হবে');
         const reader = new FileReader();
         reader.onload = () => {
           try {
@@ -2326,23 +2714,18 @@
       document.getElementById('resetThemeBtn').addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEYS.customBg);
         applyTheme(THEMES[0].id);
-        showToast('ডিফল্ট থিম ফিরে এসেছে');
+        showToast('Pink & Peach ডিফল্ট ফিরে এসেছে');
       });
 
-      document.getElementById('checkUpdateBtn').addEventListener('click', async () => {
-        if (!swRegistration) return showToast('Service Worker সক্রিয় হচ্ছে...');
-        try {
-          await swRegistration.update();
-          showToast('লেটেস্ট ভার্সন চেক করা হয়েছে');
-        } catch {
-          showToast('অফলাইনে আপডেট চেক করা যায়নি');
-        }
-      });
-
+      // Initialize
       applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || THEMES[0].id);
+      syncRules();
+      syncVault();
+      syncMentions();
+      updateDraftPreview();
       setWaMode(getWaMode(), false);
 
-      // Register Service Worker with auto-update checks (Network-First + instant activation)
+      // Service Worker auto-update registration (Network-First + instant activation)
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
