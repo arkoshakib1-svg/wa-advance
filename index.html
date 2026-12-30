@@ -2176,12 +2176,20 @@
         if (cleanText) waMeUrl += `?text=${encodeURIComponent(cleanText)}`;
 
         const query = params.join('&');
-        const intentUrl =
-          `intent://send${query ? `?${query}` : ''}` +
-          `#Intent;scheme=whatsapp;package=${pkg};` +
-          `S.browser_fallback_url=${encodeURIComponent(waMeUrl)};end`;
+        const fallbackEncoded = encodeURIComponent(waMeUrl);
+        const commonFlags =
+          `action=android.intent.action.VIEW;` +
+          `category=android.intent.category.BROWSABLE;` +
+          `package=${pkg};` +
+          `S.browser_fallback_url=${fallbackEncoded};end`;
 
-        return { waMeUrl, intentUrl };
+        // whatsapp://send intent (with VIEW + BROWSABLE + explicit package)
+        const schemeIntentUrl = `intent://send${query ? `?${query}` : ''}#Intent;scheme=whatsapp;${commonFlags}`;
+        // https://api.whatsapp.com/send intent (most reliable for com.whatsapp.w4b App Links)
+        const apiIntentUrl = `intent://api.whatsapp.com/send${query ? `?${query}` : ''}#Intent;scheme=https;${commonFlags}`;
+        const intentUrl = pkg === PACKAGES.business ? apiIntentUrl : schemeIntentUrl;
+
+        return { waMeUrl, intentUrl, schemeIntentUrl, apiIntentUrl };
       }
 
       // Dual WhatsApp Routing State (persisted in localStorage)
@@ -2215,10 +2223,11 @@
         const mode = getWaMode();
         const android = isAndroidDevice();
         const pkg = mode === 'business' ? PACKAGES.business : PACKAGES.personal;
-        const phone = normalizePhone(
+        const realPhone = normalizePhone(
           document.getElementById('directCode').value,
           document.getElementById('directPhone').value
-        ) || '8801XXXXXXXXX';
+        );
+        const phone = realPhone || '8801XXXXXXXXX';
         const text = document.getElementById('directMsg').value || 'Hello';
         const links = buildWaLinks({ phone, text }, pkg);
 
@@ -2233,6 +2242,18 @@
               ? links.intentUrl
               : links.waMeUrl
         ));
+        if (android && mode === 'business' && realPhone) {
+          const altWrap = document.createElement('div');
+          altWrap.style.marginTop = '6px';
+          const altLink = document.createElement('a');
+          altLink.href = links.schemeIntentUrl;
+          altLink.rel = 'noopener noreferrer';
+          altLink.style.color = 'var(--accent)';
+          altLink.style.fontWeight = '700';
+          altLink.textContent = 'বিকল্প লিংক দিয়ে WA Business খুলুন (whatsapp:// Intent)';
+          altWrap.appendChild(altLink);
+          directRoutingPreview.appendChild(altWrap);
+        }
 
         settingsRoutingInfo.textContent = '';
         const sStrong = document.createElement('strong');
@@ -2319,21 +2340,50 @@
         }
       });
 
+      let sheetHandled = false;
+      waSheet.querySelectorAll('.sheet-choice').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const selectedPkg = btn.value;
+          const payload = pendingPayload;
+          if (!payload || !selectedPkg) return;
+          e.preventDefault();
+          sheetHandled = true;
+          pendingPayload = null;
+          // Fire intent synchronously inside the click gesture before dialog closes
+          launchWhatsApp(payload, selectedPkg);
+          closeBottomSheet(waSheet, '');
+        });
+      });
+
       waSheet.addEventListener('close', () => {
         const selectedPkg = waSheet.returnValue;
         waSheet.returnValue = '';
+        if (sheetHandled) {
+          sheetHandled = false;
+          return;
+        }
         const payload = pendingPayload;
         pendingPayload = null;
         if (!payload || !selectedPkg) return;
         launchWhatsApp(payload, selectedPkg);
       });
 
+      function triggerAndroidIntent(intentUrl) {
+        const a = document.createElement('a');
+        a.href = intentUrl;
+        a.rel = 'noopener noreferrer';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
       function launchWhatsApp(payload, pkg) {
         const { waMeUrl, intentUrl } = buildWaLinks(payload, pkg);
         const appLabel = pkg === PACKAGES.business ? 'WA Business' : 'WhatsApp Personal';
         if (isAndroidDevice()) {
           showToast(`${appLabel} খোলা হচ্ছে...`);
-          window.location.href = intentUrl;
+          triggerAndroidIntent(intentUrl);
         } else {
           window.open(waMeUrl, '_blank', 'noopener,noreferrer');
           showToast(`PC Fallback: wa.me (${appLabel})`);
