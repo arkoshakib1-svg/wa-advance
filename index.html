@@ -1072,10 +1072,18 @@
       applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || THEMES[0].id);
     })();
 
-    // Register Service Worker for PWA compliance & offline support
+    // Register Service Worker with auto-update checks (Network-First + instant activation)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' })
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+          .then((reg) => {
+            reg.update().catch(() => {});
+            document.addEventListener('visibilitychange', () => {
+              if (document.visibilityState === 'visible') {
+                reg.update().catch(() => {});
+              }
+            });
+          })
           .catch((err) => console.warn('Service worker registration failed:', err));
       });
     }

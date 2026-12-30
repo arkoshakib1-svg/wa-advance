@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wa-advance-v1';
+const CACHE_NAME = 'wa-advance-v2';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,13 @@ const PRECACHE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then((cache) =>
+        Promise.all(
+          PRECACHE_ASSETS.map((asset) =>
+            cache.add(new Request(asset, { cache: 'reload' }))
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -37,37 +43,40 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network first, fall back to cached app shell
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match('./index.html').then((res) => res || caches.match('./')))
-    );
-    return;
-  }
-
-  // Same-origin static assets: cache first with background refresh
+  // Network-First strategy for all same-origin GET requests:
+  // Always fetch the latest version when online (bypassing stale HTTP cache),
+  // update the cache in place, and fall back to cache when offline.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkFetch = fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+    (async () => {
+      try {
+        const networkResponse = await fetch(request.url, {
+          cache: 'no-cache',
+          credentials: 'same-origin'
+        });
+        if (networkResponse && networkResponse.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          const copy = networkResponse.clone();
+          if (request.mode === 'navigate') {
+            await cache.put('./index.html', copy);
+            await cache.put(request, networkResponse.clone());
+          } else {
+            await cache.put(request, copy);
           }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
-    })
+        }
+        return networkResponse;
+      } catch {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        if (request.mode === 'navigate') {
+          return (
+            (await caches.match('./index.html')) ||
+            (await caches.match('./')) ||
+            new Response('Offline', { status: 503, statusText: 'Service Unavailable' })
+          );
+        }
+        return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
+      }
+    })()
   );
 });
 
